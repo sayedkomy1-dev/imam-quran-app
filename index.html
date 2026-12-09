@@ -1,136 +1,430 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>أكاديمية الإمام لتحفيظ القرآن الكريم | بالقرآن نحيا — تصميم وتطوير Sayed Mohamed Elkomy</title>
-    <meta name="description" content="أكاديمية الإمام لتحفيظ القرآن الكريم | بالقرآن نحيا — تصميم وتطوير Sayed Mohamed Elkomy. منظومة متكاملة لإدارة حلقات تحفيظ القرآن الكريم، محرك التسميع الخماسي، السبورة الذكية، الاختبارات والإجازات، والمتابعة الأسرية وبوابة ولي الأمر." />
-    <meta name="keywords" content="تحفيظ القرآن، أكاديمية إسلامية، حلقات قرآنية، مصحف، تجويد، إجازة، الإمام" />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="Sayed Mohamed Elkomy" />
-    <meta name="theme-color" content="#064e3b" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حصص تحفيظ القرآن أون لاين — أكاديمية الإمام | بالقرآن نحيا</title>
+<meta name="description" content="حصص تحفيظ قرآن أون لاين مع متابعة يومية لولي الأمر. الأسعار والمواعيد تظهر بتوقيتك أنت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ec; --card:#fffdf7; --ink:#1f2a24; --muted:#6b7a71;
+    --green:#14532d; --green-2:#1d6b3c; --gold:#b98a2e; --line:#e6dfcd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+  header.hero{padding:30px 0 10px;text-align:center}
+  .brand{
+    display:inline-block;font-size:13px;font-weight:700;color:var(--green);
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;
+  }
+  h1{
+    font-size:clamp(26px,6vw,40px);line-height:1.35;margin:16px 0 10px;color:var(--green);
+  }
+  .sub{font-size:clamp(15px,4vw,18px);color:var(--muted);margin:0 auto;max-width:36em}
+  .freebadge{
+    display:inline-block;margin:6px 0 4px;padding:8px 16px;border-radius:999px;
+    background:#e8f3ea;border:1px solid #cfe4d5;color:#14532d;font-weight:800;font-size:15px;
+  }
+  .hero .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-weight:800;font-size:17px;padding:14px 24px;border-radius:14px;
+    background:var(--green);color:#fff;border:2px solid var(--green);
+    box-shadow:0 6px 18px rgba(20,83,45,.18);
+  }
+  .btn.ghost{background:transparent;color:var(--green);box-shadow:none}
+  .section{margin-top:44px}
+  .section h2{font-size:clamp(20px,5vw,26px);margin:0 0 6px;color:var(--green)}
+  .section .hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;
+    box-shadow:0 2px 10px rgba(31,42,36,.04);
+  }
+  .prow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+        padding:9px 0;border-bottom:1px dashed var(--line)}
+  .prow:last-child{border-bottom:0}
+  .plabel{font-size:15px;color:var(--muted);font-weight:600}
+  .pval{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .pval b{font-size:30px;color:var(--green);line-height:1;margin-inline-end:4px}
+  .pval small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-align:end}
+  .ratenote{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.8;border-top:1px dashed var(--line);padding-top:10px}
+  .tier-name{font-weight:800;font-size:17px;margin:0 0 8px;color:var(--ink)}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0}
+  /* schedule */
+  .days{display:grid;gap:10px}
+  .day{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+    display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+  }
+  .day .name{font-weight:800;color:var(--green);font-size:15px;white-space:nowrap;padding-top:2px}
+  .slots{display:flex;flex-wrap:wrap;gap:8px}
+  .slot{
+    background:#f1f7f2;border:1px solid #d8e8dc;border-radius:999px;
+    padding:5px 12px;font-weight:700;font-size:14px;color:#14532d;white-space:nowrap;
+  }
+  .slot small{font-weight:600;color:#6b7a71;font-size:12px;display:block}
+  .slot .dayhint{font-weight:700;color:var(--gold);font-size:12px;margin-inline-start:4px}
+  .czone{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.9}
+  .czone b{color:var(--ink);font-weight:700}
+  .czone .cw{white-space:nowrap;display:inline-block}
+  /* bullets */
+  ul.bullets{margin:0;padding-inline-start:20px}
+  ul.bullets li{margin:8px 0}
+  /* steps */
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;position:relative;padding:12px 46px 12px 0;border-bottom:1px dashed var(--line);
+  }
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{
+    content:counter(s);position:absolute;inset-inline-start:0;top:12px;
+    width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+  }
+  footer{margin-top:46px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  .quran{font-family:'Amiri',serif;font-size:19px;color:var(--green);text-align:center;margin:26px 0 0}
+  .placeholder{background:#fde68a;padding:0 4px;border-radius:4px;color:#7c2d12;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">أكاديمية الإمام لتحفيظ القرآن الكريم · بالقرآن نحيا</div>
+    <h1>حصص تحفيظ القرآن أون لاين<br>بمواعيد تظهر بتوقيتك أنت</h1>
+    <p class="freebadge">الحصة الأولى مجانية: نتعرف على مستوى الطالب، ونضع خطة الحفظ والمراجعة</p>
+    <p class="sub">
+      حصص فردية للتحفيظ والمراجعة للأطفال والناشئة، مع متابعة يومية لولي الأمر:
+      الحضور، أخطاء التسميع، التقييم، وتسجيل صوتي لكل حصة.
+    </p>
+    <div class="cta-row">
+      <a class="btn" id="wa-top" href="booking.html">احجز حصتك الأولى مجانًا</a>
+      <a class="btn ghost" href="https://welivequran.online/maqraa.html" target="_blank" rel="noopener">تجربة المقرأة الحرة دون حساب</a>
+    </div>
+  </header>
 
-    <!-- Open Graph / Social -->
-    <meta property="og:title" content="أكاديمية الإمام لتحفيظ القرآن الكريم | بالقرآن نحيا" />
-    <meta property="og:description" content="منظومة متكاملة لإدارة حلقات تحفيظ القرآن الكريم، محرك التسميع الخماسي، السبورة الذكية، الاختبارات والإجازات، والمتابعة الأسرية وبوابة ولي الأمر. تصميم وتطوير: Sayed Mohamed Elkomy." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://welivequranacademy.online/" />
-    <meta property="og:image" content="https://welivequranacademy.online/assets/aistudio/icon-512_0f792e6f.png" />
-    <meta property="og:locale" content="ar_AR" />
-    <meta property="og:site_name" content="أكاديمية الإمام" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="أكاديمية الإمام لتحفيظ القرآن الكريم | بالقرآن نحيا" />
-    <meta name="twitter:description" content="منظومة متكاملة لإدارة حلقات تحفيظ القرآن الكريم. تصميم وتطوير: Sayed Mohamed Elkomy" />
-    <meta name="twitter:image" content="https://welivequranacademy.online/assets/aistudio/icon-512_0f792e6f.png" />
-
-    <!-- PWA & Mobile -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="أكاديمية الإمام" />
-    <meta name="msapplication-TileColor" content="#064e3b" />
-
-    <!-- Manifest & Icons -->
-    <link id="dynamic-pwa-manifest" rel="manifest" href="/manifest.json" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="alternate icon" type="image/png" href="/assets/aistudio/favicon_3bce66e2.png" />
-    <link rel="apple-touch-icon" href="/assets/aistudio/icon-192_29a1c2ce.png" />
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://welivequranacademy.online/" />
-
-    <!-- Preconnect for Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-[#f6f7f2] text-[#14281d] antialiased selection:bg-[#145a3a] selection:text-white">
-    <div id="root">
-      <!-- شاشة تحميل أولية أنيقة تختفي تلقائياً فور تحميل React وتمنع أي شاشة بيضاء -->
-      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#042016 0%,#064e3b 55%,#0f291e 100%);color:#ffffff;font-family:'Cairo',sans-serif;padding:24px;text-align:center;">
-        <div style="width:76px;height:76px;border-radius:22px;background:rgba(197,155,39,0.18);border:2px solid rgba(246,216,120,0.65);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:16px;box-shadow:0 12px 30px rgba(0,0,0,0.35);">
-          🕌
-        </div>
-        <h1 style="font-size:22px;font-weight:800;margin:0 0 6px 0;color:#f6d878;">
-          أكاديمية الإمام لتحفيظ القرآن الكريم
-        </h1>
-        <p style="font-size:14px;font-weight:700;margin:0 0 6px 0;color:#a7f3d0;">
-          بالقرآن نحيا
-        </p>
-        <p style="font-size:12px;font-weight:500;margin:0 0 20px 0;color:rgba(255,255,255,0.6);">
-          جارٍ فتح البوابة القرآنية...
-        </p>
-        <div style="width:200px;height:4px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden;">
-          <div style="width:100%;height:100%;background:linear-gradient(90deg,#c59b27,#34d399,#c59b27);border-radius:999px;animation:shimmer 1.6s ease-in-out infinite;background-size:200% 100%;"></div>
-        </div>
-        <style>
-          @keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
-        </style>
-        <button
-          id="imam-splash-rescue-btn"
-          type="button"
-          onclick="(function(){try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});}if(window.caches){window.caches.keys().then(function(k){k.forEach(function(n){window.caches.delete(n);});});}localStorage.removeItem('imam_academy_pwa_store_v13_sanitized');}catch(e){}window.location.href=window.location.pathname+'?v='+Date.now();})()"
-          style="display:none;margin-top:24px;padding:12px 24px;border-radius:14px;background:linear-gradient(135deg,#c59b27,#e6b84a);color:#14281d;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.3);"
-        >
-          🔄 تحديث وإصلاح فوري
-        </button>
+  <section class="section" id="prices">
+    <h2>الأسعار</h2>
+    <p class="hint">الحصص فردية: طالب واحد مع معلّم واحد. وسعر واحد لجميع الطلاب خارج مصر، معروض بعملتك، وداخل مصر بالجنيه المصري.</p>
+    <div class="grid two">
+      <div class="card">
+        <p class="tier-name">للطلاب خارج مصر</p>
+        <div class="prow"><span class="plabel">نصف ساعة</span><span class="pval" id="abroad-half"><b>…</b></span></div>
+        <div class="prow"><span class="plabel">حصة ٤٥ دقيقة</span><span class="pval" id="abroad-45"><b>…</b></span></div>
+        <p class="ratenote" id="abroad-note"></p>
+      </div>
+      <div class="card">
+        <p class="tier-name">للطلاب داخل مصر</p>
+        <div class="prow"><span class="plabel">نصف ساعة</span><span class="pval"><b>60</b> جنيهًا</span></div>
+        <div class="prow"><span class="plabel">ساعة كاملة</span><span class="pval"><b>100</b> جنيهًا</span></div>
       </div>
     </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tier-name">الباقات الشهرية</p>
+      <p class="hint" style="margin:0 0 6px">ادفع مقدمًا وتوفّر: باقة ٨ حصص بخصم ٥٪، و١٢ حصة بخصم ١٠٪، و١٦ حصة بخصم ١٥٪. الباقة تبدأ من أول حصة وتنتهي بعد شهر، والحصص غير المستخدمة لا تُرحَّل.</p>
+      <p class="hint" style="margin:0">تُحسب قيمة الباقة بعملتك في صفحة الحجز، بعد أن يحدد الموقع بلد اتصالك.</p>
+    </div>
+    <p class="note">
+      المواعيد المتاحة خمسة أيام أسبوعيًا: السبت، الأحد، الاثنين، الثلاثاء، الأربعاء. الخميس والجمعة إجازة.
+    </p>
+  </section>
 
-    <!-- نقطة دخول React القياسية الوحيدة -->
-    <script type="module" src="/src/main.tsx"></script>
+  <section class="section" id="schedule">
+    <h2>مواعيد الحصص — بتوقيتك</h2>
+    <p class="hint">
+      مواعيد الحصص ثابتة بتوقيت القاهرة. والجدول هنا يتحوّل تلقائيًا إلى توقيت جهازك،
+      فيرى من يفتح الصفحة من الرياض أو لندن أو تورونتو الساعة الصحيحة عنده.
+    </p>
+    <div class="days" id="days">
+      <div class="card">جارٍ حساب المواعيد بتوقيتك…</div>
+    </div>
+    <p class="czone" id="czone"></p>
+  </section>
 
-    <script>
-      (function () {
-        // ——— 1. Service Worker Migration (تنظيف SW القديم مرة واحدة) ———
-        try {
-          var MIGRATION_KEY = 'imam_pwa_migration_v13_clean';
-          var forceReset = window.location.search.indexOf('reset_cache=1') !== -1;
-          if (!localStorage.getItem(MIGRATION_KEY) || forceReset) {
-            localStorage.setItem(MIGRATION_KEY, '1');
-            if ('serviceWorker' in navigator) {
-              navigator.serviceWorker.getRegistrations().then(function (regs) {
-                regs.forEach(function (reg) {
-                  var scriptUrl = (reg.active && reg.active.scriptURL) || '';
-                  if (forceReset || scriptUrl.indexOf('sw-push.js') === -1) {
-                    reg.unregister();
-                  }
-                });
-              }).catch(function () {});
-            }
-            if (window.caches && typeof window.caches.keys === 'function') {
-              window.caches.keys().then(function (names) {
-                names.forEach(function (name) {
-                  if (name.indexOf('quran-') === -1) {
-                    window.caches.delete(name);
-                  }
-                });
-              }).catch(function () {});
-            }
-          }
-        } catch (e) {
-          // ignore storage access errors
-        }
+  <section class="section" id="get">
+    <h2>ماذا يحصل عليه ولي الأمر</h2>
+    <div class="card">
+      <ul class="bullets">
+        <li><b>بوابة ولي الأمر:</b> تدخل برقم الهاتف والرقم السري وتشوف حضور ابنك، الأخطاء المتكررة، تقييم كل حصة، والتكليف القادم.</li>
+        <li><b>تسجيل صوتي للتسميع:</b> تسمع بنفسك ما قرأه ابنك في الحصة، وتقدر تتابع التطور أسبوعًا بأسبوع.</li>
+        <li><b>مصحف وورد يومي في التطبيق:</b> الطالب يراجع من المصحف ويسجّل واجبه من أي جهاز.</li>
+        <li><b>المقرأة الحرة:</b> مساحة مجانية للتلاوة والتلقين بدون حساب، تجربها قبل ما تحجز.</li>
+      </ul>
+    </div>
+  </section>
 
-        // ——— 2. Suppress benign Vite HMR WebSocket errors ———
-        window.addEventListener('unhandledrejection', function (ev) {
-          var reasonStr = String((ev && ev.reason && (ev.reason.message || ev.reason)) || '');
-          if (
-            reasonStr.indexOf('WebSocket closed without opened') !== -1 ||
-            reasonStr.indexOf('vite') !== -1
-          ) {
-            ev.preventDefault();
-          }
-        });
+  <section class="section" id="how">
+    <h2>كيف تبدأ</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>تواصل مع الأكاديمية: اسم الطالب، وسنه، ومستواه في الحفظ.</li>
+        <li>الحصة الأولى مجانية: نتعرف على المستوى، ونضع خطة الحفظ والمراجعة، ومقدار الحفظ الأسبوعي.</li>
+        <li>نثبّت موعدًا أسبوعيًا (أو أكثر) من المواعيد المتاحة بتوقيتك.</li>
+        <li>تستلم بيانات بوابة ولي الأمر، وتتابع من الحصة الأولى.</li>
+      </ol>
+      <div class="cta-row" style="margin-top:18px">
+        <a class="btn" id="wa-bottom" href="booking.html">احجز حصتك الأولى مجانًا</a>
+      </div>
+    </div>
+  </section>
 
-        // ——— 3. Rescue Button: يظهر بعد 5 ثوانٍ إذا لم يُحمَّل React ———
-        setTimeout(function () {
-          if (!window.__AL_IMAM_APP_MOUNTED__) {
-            var btn = document.getElementById('imam-splash-rescue-btn');
-            if (btn) btn.style.display = 'inline-block';
-          }
-        }, 5000);
-      })();
-    </script>
-  </body>
+  <p class="quran">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ﴾</p>
+
+  <footer>
+    أكاديمية الإمام لتحفيظ القرآن الكريم · بالقرآن نحيا<br>
+    <span id="wa-line">للتواصل: <span id="wa-label">واتساب الأكاديمية</span></span>
+    <p style="margin:10px 0 0;font-size:13px;opacity:.72;line-height:2">
+      <a href="https://welivequranacademy.online/General/" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">بوابة المعلمين والإشراف</a>
+      <span style="opacity:.5">·</span>
+      <a href="https://welivequranacademy.online/Guardian/" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">بوابة ولي الأمر</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 1. المواعيد بتوقيت القاهرة (ثابتة) ===== */
+  // day: 0=الأحد … 6=السبت ; ranges: [startHour,startMin,endHour,endMin] بتوقيت القاهرة
+  var CAIRO_SLOTS = [
+    {day:6, name:"السبت",   ranges:[[7,0,14,0],[23,0,25,0]]},
+    {day:0, name:"الأحد",   ranges:[[7,0,14,0],[23,0,25,0]]},
+    {day:1, name:"الاثنين", ranges:[[9,0,14,0],[17,0,18,0],[23,0,24,30]]},
+    {day:2, name:"الثلاثاء",ranges:[[8,0,13,30],[23,0,24,30]]},
+    {day:3, name:"الأربعاء",ranges:[[8,0,13,0]]}
+  ];
+
+  var userTZ = "UTC";
+  try { userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch(e){}
+
+  // فرق توقيت القاهرة عن UTC بالدقائق في لحظة معينة (يحسب التوقيت الصيفي المصري تلقائيًا)
+  var cairoFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone:"Africa/Cairo", hour12:false,
+    year:"numeric", month:"2-digit", day:"2-digit",
+    hour:"2-digit", minute:"2-digit", second:"2-digit"
+  });
+  function cairoOffsetMinutes(date){
+    var p = {};
+    cairoFmt.formatToParts(date).forEach(function(x){ p[x.type] = x.value; });
+    var asUTC = Date.UTC(+p.year, +p.month-1, +p.day, (+p.hour)%24, +p.minute, +p.second);
+    return (asUTC - date.getTime())/60000;
+  }
+  // يحوّل ساعة حائط بتوقيت القاهرة إلى لحظة حقيقية
+  function cairoWallToDate(y, m, d, h, mi){
+    var target = Date.UTC(y, m, d, h, mi, 0);
+    var guess = target;
+    for (var i=0;i<3;i++){
+      var off = cairoOffsetMinutes(new Date(guess));
+      var next = target - off*60000;
+      if (next === guess) break;
+      guess = next;
+    }
+    return new Date(guess);
+  }
+
+  var dayFmt   = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:userTZ, weekday:"long"});
+  var dateFmt  = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:userTZ, day:"numeric", month:"long"});
+  var timeFmt  = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:userTZ, hour:"numeric", minute:"2-digit", hour12:true});
+  var cairoTime= new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:"Africa/Cairo", hour:"numeric", minute:"2-digit", hour12:true});
+
+  // تاريخ اليوم في القاهرة
+  var nowCairo = {};
+  new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(new Date()).forEach(function(x){ nowCairo[x.type]=x.value; });
+  var baseY = +nowCairo.year, baseM = +nowCairo.month-1, baseD = +nowCairo.day;
+
+  var host = document.getElementById("days");
+  host.innerHTML = "";
+  var shown = 0;
+
+  for (var k=0; k<7 && shown<5; k++){
+    var dObj = new Date(Date.UTC(baseY, baseM, baseD + k));
+    var y = dObj.getUTCFullYear(), m = dObj.getUTCMonth(), d = dObj.getUTCDate();
+    var wd = new Date(Date.UTC(y,m,d)).getUTCDay();
+    var conf = null;
+    for (var s=0;s<CAIRO_SLOTS.length;s++){ if (CAIRO_SLOTS[s].day === wd) { conf = CAIRO_SLOTS[s]; break; } }
+    if (!conf) continue;
+
+    var dayCard = document.createElement("div");
+    dayCard.className = "day";
+    var nameEl = document.createElement("div");
+    nameEl.className = "name";
+    var startCairo = cairoWallToDate(y, m, d, 12, 0);
+    var isToday = (k === 0);
+    nameEl.innerHTML = conf.name + (isToday ? " <span class='dayhint' style='font-size:12px'>· اليوم</span>" : "") +
+      "<br><small style='font-weight:600;color:#6b7a71'>" + dateFmt.format(startCairo) + "</small>";
+    var slotsEl = document.createElement("div");
+    slotsEl.className = "slots";
+
+    conf.ranges.forEach(function(r){
+      var endH = r[2], endM = r[3], endDayShift = 0;
+      if (endH >= 24){ endH -= 24; endDayShift = 1; }
+      var st = cairoWallToDate(y, m, d, r[0], r[1]);
+      var en = cairoWallToDate(y, m, d + endDayShift, endH, endM);
+
+      var chip = document.createElement("span");
+      chip.className = "slot";
+      var sDay = dayFmt.format(st), eDay = dayFmt.format(en);
+      var notes = [];
+      if (sDay !== conf.name) notes.push("يوم " + sDay + " عندك");
+      if (eDay !== sDay) notes.push("لحد " + eDay);
+      chip.innerHTML = timeFmt.format(st) + " – " + timeFmt.format(en) +
+        (notes.length ? " <span class='dayhint'>" + notes.join(" · ") + "</span>" : "");
+      slotsEl.appendChild(chip);
+
+    });
+
+    dayCard.appendChild(nameEl);
+    dayCard.appendChild(slotsEl);
+    host.appendChild(dayCard);
+    shown++;
+  }
+
+  var TZ_CITY_AR = {"Asia/Riyadh":"الرياض", "Asia/Jeddah":"جدة", "Asia/Dubai":"دبي", "Asia/Qatar":"الدوحة",
+    "Asia/Kuwait":"الكويت", "Asia/Bahrain":"المنامة", "Asia/Muscat":"مسقط", "Asia/Amman":"عمّان",
+    "Asia/Beirut":"بيروت", "Asia/Baghdad":"بغداد", "Asia/Damascus":"دمشق", "Asia/Aden":"عدن",
+    "Asia/Karachi":"كراتشي", "Asia/Kolkata":"كلكتا", "Asia/Calcutta":"كلكتا", "Asia/Dhaka":"دكا",
+    "Asia/Kuala_Lumpur":"كوالالمبور", "Asia/Jakarta":"جاكرتا", "Asia/Singapore":"سنغافورة",
+    "Asia/Istanbul":"إستنبول", "Africa/Cairo":"القاهرة", "Africa/Alexandria":"الإسكندرية",
+    "Africa/Khartoum":"الخرطوم", "Africa/Tunis":"تونس", "Africa/Algiers":"الجزائر", "Africa/Casablanca":"الدار البيضاء",
+    "Africa/Tripoli":"طرابلس", "Africa/Lagos":"لاغوس", "Africa/Nairobi":"نيروبي", "Africa/Johannesburg":"جوهانسبرغ",
+    "Europe/London":"لندن", "Europe/Paris":"باريس", "Europe/Berlin":"برلين", "Europe/Amsterdam":"أمستردام",
+    "Europe/Brussels":"بروكسل", "Europe/Madrid":"مدريد", "Europe/Rome":"روما", "Europe/Stockholm":"ستوكهولم",
+    "Europe/Oslo":"أوسلو", "Europe/Copenhagen":"كوبنهاغن", "Europe/Zurich":"زيورخ", "Europe/Vienna":"فيينا",
+    "Europe/Moscow":"موسكو", "America/Toronto":"تورونتو", "America/Vancouver":"فانكوفر", "America/Montreal":"مونتريال",
+    "America/New_York":"نيويورك", "America/Chicago":"شيكاغو", "America/Los_Angeles":"لوس أنجلوس",
+    "America/Edmonton":"إدمونتون", "America/Calgary":"كالجاري", "Australia/Sydney":"سيدني", "Australia/Melbourne":"ملبورن"};
+  var tzCity = TZ_CITY_AR[userTZ] || "";
+  document.getElementById("czone").innerHTML =
+    "<b>الخميس والجمعة إجازة.</b> المواعيد أعلاه معروضة بتوقيت جهازك" +
+    (tzCity ? " (توقيتك الحالي: " + tzCity + ")" : "") +
+    "، وهي ثابتة في جدول الأكاديمية بتوقيت القاهرة، ويتحوّل عرضها تلقائيًا إلى توقيت كل زائر.";
+
+  /* ===== 2. الأسعار بالعملة المحلية ===== */
+  // السعر الأساسي بالدولار (مصدر الحقيقة) — من كلام الشيخ سيد
+  var ANCHOR = { half: 4, forty5: 5.9 };
+  // عملات مثبتة بالدولار رسميًا: لا تتغير ولا تحتاج تحديثًا
+  var PEG = { SAR:3.75, AED:3.6725, QAR:3.64, BHD:0.376, OMR:0.384497, JOD:0.709 };
+  // سعر الريال السعودي كما حدده هو (15 و22) — لا نقرّبه
+  var SAR_AMOUNTS = { half: 15, forty5: 22 };
+  // عملات حرة: تُحدَّث من rates.json عند النشر، وهذا الاحتياط بتاريخه
+  var FLOAT = { USD:1, EUR:0.920685, GBP:0.768903, CAD:1.42507, AUD:1.521058,
+                SEK:10.349175, NOK:9.864715, DKK:6.887608, CHF:0.855539,
+                TRY:51.078728, KWD:0.308718 };
+  var RATES_DATE = "2026-12-09";
+
+  var SYM = { SAR:"ر.س", AED:"د.إ", QAR:"ر.ق", BHD:"د.ب", OMR:"ر.ع", JOD:"د.أ",
+              USD:"$", EUR:"€", GBP:"£", CAD:"C$", AUD:"A$", SEK:"kr",
+              NOK:"kr", DKK:"kr", CHF:"CHF", TRY:"₺", KWD:"د.ك" };
+
+  function currencyFromTZ(tz){
+    if (!tz) return "USD";
+    if (tz === "Africa/Cairo") return "EGP";
+    var map = {
+      "Asia/Riyadh":"SAR", "Asia/Dubai":"AED", "Asia/Qatar":"QAR", "Asia/Kuwait":"KWD",
+      "Asia/Bahrain":"BHD", "Asia/Muscat":"OMR", "Asia/Amman":"JOD",
+      "Europe/London":"GBP", "Europe/Belfast":"GBP", "Europe/Dublin":"EUR",
+      "Europe/Stockholm":"SEK", "Europe/Oslo":"NOK", "Europe/Copenhagen":"DKK",
+      "Europe/Zurich":"CHF", "Europe/Istanbul":"TRY",
+      "America/Toronto":"CAD", "America/Vancouver":"CAD", "America/Edmonton":"CAD",
+      "America/Winnipeg":"CAD", "America/Halifax":"CAD", "America/Regina":"CAD",
+      "America/St_Johns":"CAD", "America/Montreal":"CAD",
+      "Australia/Sydney":"AUD", "Australia/Melbourne":"AUD", "Australia/Brisbane":"AUD",
+      "Australia/Perth":"AUD", "Australia/Adelaide":"AUD"
+    };
+    if (map[tz]) return map[tz];
+    if (/^Europe\//.test(tz)) return "EUR";
+    return "USD";
+  }
+
+  function fmtAmount(v, cur){
+    var dec = (cur === "KWD" || cur === "BHD" || cur === "OMR" || cur === "JOD") ? 2 : 2;
+    var out = v.toFixed(dec);
+    if (out.indexOf(".") > -1) out = out.replace(/0+$/,"").replace(/\.$/,"");
+    return out;
+  }
+
+  function renderPrices(){
+    var cur = currencyFromTZ(userTZ);
+    if (cur === "EGP") cur = "USD";   // داخل مصر عندهم بطاقة الجنيه، فنعرض سعر الخارج بالدولار
+    var half, forty5, note, pegged = !!PEG[cur];
+
+    if (cur === "SAR"){
+      half = SAR_AMOUNTS.half; forty5 = SAR_AMOUNTS.forty5;
+    } else if (pegged){
+      half = ANCHOR.half * PEG[cur]; forty5 = ANCHOR.forty5 * PEG[cur];
+    } else {
+      var r = FLOAT[cur] || 1;
+      half = ANCHOR.half * r; forty5 = ANCHOR.forty5 * r;
+    }
+
+    var sym = SYM[cur] || cur;
+    var usdLine = (cur === "USD") ? "" : "= 4 دولارات";
+    var usdLine45 = (cur === "USD") ? "" : "= 5.90 دولارًا";
+
+    if (pegged){
+      note = "السعر الأساسي بالدولار: 4 دولارات للنصف ساعة و5.90 دولارًا للحصة 45 دقيقة.<br>" +
+             "سعر التثبيت الرسمي: 1 دولار = " + fmtAmount(PEG[cur], cur) + " " + sym + "، فلا يتغير السعر مع تقلب الأسواق.";
+    } else {
+      var d = new Date(RATES_DATE + "T12:00:00Z");
+      var dTxt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {day:"numeric", month:"long", year:"numeric"}).format(d);
+      note = "السعر الأساسي بالدولار: 4 دولارات للنصف ساعة و5.90 دولارًا للحصة 45 دقيقة.<br>" +
+             "حوّلناه بسعر " + dTxt + "، والسعر بالدولار هو الأصل.";
+    }
+
+    document.getElementById("abroad-half").innerHTML =
+      "<b>" + fmtAmount(half, cur) + "</b> " + sym + (usdLine ? "<small>" + usdLine + "</small>" : "");
+    document.getElementById("abroad-45").innerHTML =
+      "<b>" + fmtAmount(forty5, cur) + "</b> " + sym + (usdLine45 ? "<small>" + usdLine45 + "</small>" : "");
+    document.getElementById("abroad-note").innerHTML = note;
+  }
+  renderPrices();
+
+  // تحديث الأسعار الحرة من ملف أسعار يُولَّد عند النشر (نفس الأصل، فلا مشكلة CORS)
+  try {
+    fetch("rates.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.rates) return;
+        Object.keys(d.rates).forEach(function(k){ if (!PEG[k]) FLOAT[k] = d.rates[k]; });
+        if (d.date) RATES_DATE = d.date;
+        renderPrices();
+      }).catch(function(){});
+  } catch(e){}
+
+  /* ===== 3. زر واتساب ===== */
+  // رقم واتساب الأكاديمية: مثبت هنا حتى يظهر للزائر فورًا، وإعدادات اللوحة تسبقه إذا وُجدت.
+  var WA_NUMBER = (window.ACADEMY_SETTINGS && window.ACADEMY_SETTINGS.academy_whatsapp) || "201068631966";
+  var MSG = "السلام عليكم، عايز أحجز حصة تحفيظ لابني/ابنتي. الاسم: … ، السن: … ، المستوى: … ، والوقت المناسب ليّا: …";
+  var waLine = document.getElementById("wa-line");
+  var waLabel = document.getElementById("wa-label");
+  if (WA_NUMBER && waLabel){
+    var waShown = WA_NUMBER.charAt(0) === '+' ? WA_NUMBER : '+' + WA_NUMBER;
+    waLabel.innerHTML += ' <span dir="ltr" style="display:inline-block;unicode-bidi:isolate">' + waShown + '</span>';
+  } else if (waLine){
+    waLine.style.display = "none";
+  }
+  var links = [document.getElementById("wa-top"), document.getElementById("wa-bottom")];
+  links.forEach(function(a){
+    if (WA_NUMBER){
+      a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(MSG);
+      a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.href = "#"; a.setAttribute("aria-disabled","true"); a.style.opacity = ".55";
+      a.addEventListener("click", function(ev){ ev.preventDefault(); });
+    }
+  });
+})();
+</script>
+</body>
 </html>
