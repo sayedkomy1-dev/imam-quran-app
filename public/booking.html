@@ -66,10 +66,13 @@
   .pkgnote{font-size:12.5px;color:var(--muted);margin:2px 0 12px}
 
   .req{color:#b42318;font-weight:800}
+  .reassure{background:#f0f7f1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+            font-size:14px;line-height:1.9;margin:0 0 14px}
+  .reassure b{color:var(--green)}
+  ol.next{margin:10px 0 12px;padding:0 18px 0 0;line-height:1.9;font-size:14px}
 </style>
 </head>
 <body>
-<div class="draftbar" id="draftbar">نسخة للمراجعة — الحجز متصل بقاعدة بيانات التجربة، ولم يُنشر على الموقع</div>
 
 <div class="wrap">
   <header>
@@ -82,6 +85,11 @@
       <span class="step" id="s3">٣ تأكيد الحجز</span>
     </div>
   </header>
+
+  <div class="reassure">
+    <b>لا يُخصم منك أي مبلغ الآن.</b> الحجز يحفظ لك الموعد، وتُرسل تفاصيل الدفع على واتساب بعد تأكيد الأكاديمية.
+    رقم واتسابك يُستخدم لتأكيد الموعد فقط.
+  </div>
 
   <div id="loading" class="card">جارٍ تحميل المواعيد المتاحة…</div>
   <div id="loaderr" class="err hide"></div>
@@ -104,7 +112,7 @@
     </div>
     <div class="row two">
       <div><label for="guardianName">اسم ولي الأمر (اختياري)</label><input id="guardianName" autocomplete="name" maxlength="80"></div>
-      <div><label for="guardianPhone">رقم الواتساب <span class="req">*</span></label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
+      <div><label for="guardianPhone">رقم الواتساب <span class="req">*</span></label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"><small class="muted" style="display:block;margin-top:4px">نستخدمه لتأكيد الموعد على واتساب فقط.</small></div>
     </div>
     <label>بلد الاتصال</label>
     <div class="geo">
@@ -125,6 +133,11 @@
     <div class="pay">
       <h3>الخطوة التالية: تفاصيل الدفع وتأكيد الحجز</h3>
       <p class="muted" style="margin:0">الموعد محفوظ لك وحالته «في انتظار التأكيد». ترسل الأكاديمية تفاصيل الدفع على واتساب، وبعد وصولها يُثبَّت الموعد نهائيًا.</p>
+      <ol class="next">
+        <li>تصلك رسالة على واتساب من الأكاديمية على الرقم الذي كتبته.</li>
+        <li>تتفقان على طريقة الدفع، ويُثبَّت الموعد نهائيًا.</li>
+        <li>تحضر الحصة، ويصلك تقييمها والتسجيل الصوتي في بوابة ولي الأمر.</li>
+      </ol>
       <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">مراسلة الأكاديمية على واتساب</a>
     </div>
   </section>
