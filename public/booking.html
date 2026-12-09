@@ -97,6 +97,7 @@
   <section id="slotsCard" class="card hide">
     <h2 style="margin:0 0 4px;font-size:18px;color:var(--green)">المواعيد المتاحة</h2>
     <p class="muted" id="slotHint">جميع المواعيد معروضة بتوقيت جهازك.</p>
+    <p class="muted" style="margin:0 0 8px"><b style="color:var(--green)">الحصة الأولى مجانية تمامًا</b> لأول حجز من رقم واتسابك، وما بعدها بالسعر المعروض.</p>
     <div id="days"></div>
   </section>
 
@@ -473,7 +474,9 @@
       var pkgLine = (out.package_lessons && Number(out.package_lessons) > 0)
         ? "<br>الباقة: <b>" + lessonsLabel(out.package_lessons) + "</b> · الإجمالي: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>" +
           (out.package_expires_at ? " · صالحة حتى <b>" + dayFmt.format(new Date(out.package_expires_at)) + "</b>" : "")
-        : "<br>السعر: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>";
+        : (Number(out.amount) === 0
+            ? "<br>السعر: <b>مجانًا</b> · الحصة الأولى مجانية، ولا يُدفع شيء"
+            : "<br>السعر: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>");
       var countryLine = out.country ? "<br>بلد الاتصال: <b>" + (COUNTRY_AR[out.country] || out.country) + "</b>" : "";
       $("doneSummary").innerHTML = "الموعد: <b>" + dayFmt.format(new Date(out.slot_start)) + " — " + timeFmt.format(new Date(out.slot_start)) + "</b> بتوقيتك" +
         "<br>المدة: <b>" + out.duration_minutes + " دقيقة</b>" + pkgLine + countryLine +
