@@ -432,7 +432,7 @@
   renderPrices();
 
   try {
-    fetch("rates.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; })
+    fetch("../rates.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
         if (!d || !d.rates) return;
         Object.keys(d.rates).forEach(function(k){ if (!PEG[k]) FLOAT[k] = d.rates[k]; });
