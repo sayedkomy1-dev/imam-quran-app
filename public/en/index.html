@@ -350,9 +350,9 @@
     "America/Edmonton":"Edmonton", "America/Calgary":"Calgary", "Australia/Sydney":"Sydney", "Australia/Melbourne":"Melbourne"};
   var tzCity = TZ_CITY_AR[userTZ] || "";
   document.getElementById("czone").innerHTML =
-    "<b>Thursday and Friday are closed</b> The times above are shown in your device's timezone." +
-    (tzCity ? " (Your current time" + tzCity + ")" : "") +
-    ", fixed in the academy's schedule in Cairo time, and shown automatically in each visitor's own timezone";
+    "<b>Thursday and Friday are closed.</b> The times above are shown in your device timezone" +
+    (tzCity ? " (your current time: " + tzCity + ")" : "") +
+    ", and they are fixed in the academy schedule in Cairo time, then shown automatically in each visitor's own timezone.";
 
   var ANCHOR = { half: 4, forty5: 5.9 };
 
@@ -398,7 +398,8 @@
 
   function renderPrices(){
     var cur = currencyFromTZ(userTZ);
-    if (cur === "EGP") cur = "USD";   // inside Egypt the Egyptian pound card applies, and abroad the price is shown in dollarsvar half, forty5, note, pegged = !!PEG[cur];
+    if (cur === "EGP") cur = "USD";   // inside Egypt the Egyptian pound card applies, and abroad the price is shown in dollars
+    var half, forty5, note, pegged = !!PEG[cur];
 
     if (cur === "SAR"){
       half = SAR_AMOUNTS.half; forty5 = SAR_AMOUNTS.forty5;
@@ -414,13 +415,13 @@
     var usdLine45 = (cur === "USD") ? "" : "= 5.90 dollars";
 
     if (pegged){
-      note = "The base price in dollars4 dollars for half an hour and5.90 dollars per lesson45 minute<br>" +
-             "The official pegged rate1 dollar= " + fmtAmount(PEG[cur], cur) + " " + sym + ", so the price does not move with market swings";
+      note = "The base price is in dollars: 4 dollars for half an hour, and 5.90 dollars for a 45-minute lesson.<br>" +
+             "Official pegged rate: 1 dollar = " + fmtAmount(PEG[cur], cur) + " " + sym + ", so the price does not move with market swings.";
     } else {
       var d = new Date(RATES_DATE + "T12:00:00Z");
       var dTxt = new Intl.DateTimeFormat("en-GB-u-nu-latn", {day:"numeric", month:"long", year:"numeric"}).format(d);
-      note = "The base price in dollars4 dollars for half an hour and5.90 dollars per lesson45 minute<br>" +
-             "converted at" + dTxt + ", with the dollar price as the base";
+      note = "The base price is in dollars: 4 dollars for half an hour, and 5.90 dollars for a 45-minute lesson.<br>" +
+             "Converted at the rate of " + dTxt + ", with the dollar price as the base.";
     }
 
     document.getElementById("abroad-half").innerHTML =
