@@ -31,8 +31,13 @@ function githubPagesDeployHelperPlugin() {
         const indexPath = path.join(distDir, 'index.html');
         if (!fs.existsSync(indexPath)) return;
 
+        // The portal routes and the 404 fallback must load the academy app shell,
+        // not the public offer page that now owns the site root.
+        const shellPath = path.join(distDir, 'app-shell.html');
+        if (!fs.existsSync(shellPath)) return;
+
         // Copy as 404.html for GitHub Pages SPA fallback
-        fs.copyFileSync(indexPath, path.join(distDir, '404.html'));
+        fs.copyFileSync(shellPath, path.join(distDir, '404.html'));
 
         // Create physical portal route directories (case-insensitive pairs)
         const portalRoutes = [
@@ -46,7 +51,7 @@ function githubPagesDeployHelperPlugin() {
         for (const route of portalRoutes) {
           const routeDir = path.join(distDir, route);
           fs.mkdirSync(routeDir, {recursive: true});
-          fs.copyFileSync(indexPath, path.join(routeDir, 'index.html'));
+          fs.copyFileSync(shellPath, path.join(routeDir, 'index.html'));
         }
 
         // Mirror compiled assets into root /assets/ so GitHub Pages "Deploy from branch: main (root)"
