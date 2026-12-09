@@ -415,19 +415,23 @@
     var usdLine45 = (cur === "USD") ? "" : "= 5.90 dollars";
 
     if (pegged){
-      note = "The base price is in dollars: 4 dollars for half an hour, and 5.90 dollars for a 45-minute lesson.<br>" +
+      note = "The base price is in dollars: $4 for half an hour, and $5.90 for a 45-minute lesson.<br>" +
              "Official pegged rate: 1 dollar = " + fmtAmount(PEG[cur], cur) + " " + sym + ", so the price does not move with market swings.";
     } else {
       var d = new Date(RATES_DATE + "T12:00:00Z");
       var dTxt = new Intl.DateTimeFormat("en-GB-u-nu-latn", {day:"numeric", month:"long", year:"numeric"}).format(d);
-      note = "The base price is in dollars: 4 dollars for half an hour, and 5.90 dollars for a 45-minute lesson.<br>" +
+      note = "The base price is in dollars: $4 for half an hour, and $5.90 for a 45-minute lesson.<br>" +
              "Converted at the rate of " + dTxt + ", with the dollar price as the base.";
     }
 
+    function moneyStr(v){
+      var pre = {"USD":"$", "EUR":"\u20ac", "GBP":"\u00a3"}[cur];
+      return pre ? pre + Number(v).toFixed(2) : Number(v).toFixed(2) + " " + sym;
+    }
     document.getElementById("abroad-half").innerHTML =
-      "<b>" + fmtAmount(half, cur) + "</b> " + sym + (usdLine ? "<small>" + usdLine + "</small>" : "");
+      "<b>" + moneyStr(half) + "</b>" + (usdLine ? "<small>" + usdLine + "</small>" : "");
     document.getElementById("abroad-45").innerHTML =
-      "<b>" + fmtAmount(forty5, cur) + "</b> " + sym + (usdLine45 ? "<small>" + usdLine45 + "</small>" : "");
+      "<b>" + moneyStr(forty5) + "</b>" + (usdLine45 ? "<small>" + usdLine45 + "</small>" : "");
     document.getElementById("abroad-note").innerHTML = note;
   }
   renderPrices();
