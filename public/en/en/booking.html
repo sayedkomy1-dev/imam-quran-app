@@ -112,12 +112,12 @@
     <div class="pkgs" id="pkgs"></div>
     <p class="pkgnote">A package begins with the first lesson and ends one month after it starts, and unused lessons do not carry over to the following month.</p>
     <div class="row two">
-      <div><label for="studentName">Student name</label><input id="studentName" autocomplete="name" maxlength="80"></div>
-      <div><label for="studentAge">Student age</label><input id="studentAge" type="number" min="4" max="90" inputmode="numeric"></div>
+      <div><label for="studentName">Student name (optional)</label><input id="studentName" autocomplete="name" maxlength="80"></div>
+      <div><label for="studentAge">Student age (optional)</label><input id="studentAge" type="number" min="4" max="90" inputmode="numeric"></div>
     </div>
     <div class="row two">
-      <div><label for="guardianName">Guardian name</label><input id="guardianName" autocomplete="name" maxlength="80"></div>
-      <div><label for="guardianPhone">WhatsApp number (with country code)</label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
+      <div><label for="guardianName">Guardian name (optional)</label><input id="guardianName" autocomplete="name" maxlength="80"></div>
+      <div><label for="guardianPhone">WhatsApp number (optional)</label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
     </div>
     <label>Connection country</label>
     <div class="geo">
@@ -461,9 +461,6 @@
       p_package_lessons: state.pkg || 0,
       p_note: $("note").value.trim() || null
     };
-    if (payload.p_student_name.length < 2) return fail("Please enter the student's name.");
-    if (payload.p_guardian_name.length < 2) return fail("Please enter the guardian's name.");
-    if (!/^\+?[0-9]{8,15}$/.test(payload.p_guardian_phone.replace(/[\s\-()]/g,""))) return fail("The WhatsApp number must be in international format, for example +9665…");
 
     $("submitBtn").disabled = true;
     $("submitBtn").textContent = "Booking in progress…";
