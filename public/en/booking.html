@@ -16,10 +16,9 @@
   .pkg{text-align:left}
   .geo b,.geo small{text-align:left}
   .chip small{direction:ltr}
-  .lang{position:absolute;top:14px;inset-inline-end:14px;font-size:13px;font-weight:700;
+  .lang{display:inline-block;margin:6px 0 0;font-size:13px;font-weight:700;
         color:var(--green);text-decoration:none;border:1px solid var(--line);
         border-radius:999px;padding:4px 12px;background:#fff}
-  .wrap{position:relative}
   input,textarea,select{direction:ltr;text-align:left}
 </style>
 <style>
@@ -202,8 +201,8 @@
   /* ===== Time zone ===== */
   var userTZ = "UTC";
   try { userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch(e){}
-  var timeFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:userTZ, hour:"numeric", minute:"2-digit", hour12:true});
-  var dayFmt  = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:userTZ, weekday:"long", day:"numeric", month:"long"});
+  var timeFmt = new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:userTZ, hour:"numeric", minute:"2-digit", hour12:true});
+  var dayFmt  = new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:userTZ, weekday:"long", day:"numeric", month:"long"});
 
   /* ===== Currency ===== */
   var PEG = {SAR:3.75, AED:3.6725, QAR:3.64, BHD:0.376, OMR:0.384497, JOD:0.709};
@@ -237,6 +236,17 @@
   var COUNTRY_AR = {SA:"Saudi Arabia", AE:"United Arab Emirates", QA:"Qatar", KW:"Kuwait", BH:"Bahrain", OM:"Oman", JO:"Jordan",
     EG:"Egypt", GB:"United Kingdom", FR:"France", DE:"Germany", NL:"Netherlands", SE:"Sweden", IT:"Italy", ES:"Spain",
     BE:"Belgium", TR:"Türkiye", US:"United States", CA:"Canada", AU:"Australia"};
+  var COUNTRY_EN = (function(){
+    var o = {}, dn = null;
+    try { dn = new Intl.DisplayNames(["en"], {type:"region"}); } catch(e) {}
+    Object.keys(COUNTRY_AR).forEach(function(k){
+      var v = null;
+      try { v = dn && dn.of(k); } catch(e) {}
+      o[k] = v || k;
+    });
+    return o;
+  })();
+
   var TZ_COUNTRY = {"Africa/Cairo":"EG","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Qatar":"QA","Asia/Kuwait":"KW",
     "Asia/Bahrain":"BH","Asia/Muscat":"OM","Asia/Amman":"JO","Europe/London":"GB","America/Toronto":"CA",
     "America/Vancouver":"CA","Australia/Sydney":"AU"};
@@ -264,7 +274,7 @@
     var g = state.geo;
     var box = $("geoCountry"), note = $("geoNote");
     if (g.country){
-      var nm = COUNTRY_AR[g.country] || g.country;
+      var nm = COUNTRY_EN[g.country] || g.country;
       box.textContent = g.source === "timezone"
         ? "We could not read your connection, so we used your device's timezone: " + nm
         : "We detected your country from your connection: " + nm;
@@ -488,7 +498,7 @@
         ? "<br>Package: <b>" + lessonsLabel(out.package_lessons) + "</b> · Total: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>" +
           (out.package_expires_at ? " · Valid until <b>" + dayFmt.format(new Date(out.package_expires_at)) + "</b>" : "")
         : "<br>Price: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>";
-      var countryLine = out.country ? "<br>Connection country: <b>" + (COUNTRY_AR[out.country] || out.country) + "</b>" : "";
+      var countryLine = out.country ? "<br>Connection country: <b>" + (COUNTRY_EN[out.country] || out.country) + "</b>" : "";
       $("doneSummary").innerHTML = "Time: <b>" + dayFmt.format(new Date(out.slot_start)) + " — " + timeFmt.format(new Date(out.slot_start)) + "</b> your time" +
         "<br>Duration: <b>" + out.duration_minutes + " minute</b>" + pkgLine + countryLine +
         "<br>Status: <b>Awaiting academy confirmation</b>";
