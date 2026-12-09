@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Quran memorisation — Al-Imam Academy| With the Quran we live</title>
+<meta name="description" content="Online Quran memorisation lessons with daily follow-up for the guardian. Prices and times appear in your own timezone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html[dir="ltr"] body{text-align:left}
+  ol.steps li{padding:12px 0 12px 46px}
+  ol.steps li .num{left:0;right:auto}
+  ol.how{padding:0 0 0 20px}
+  .lang{display:inline-block;margin:6px 0 0;font-size:13px;font-weight:700;
+        color:var(--green);text-decoration:none;border:1px solid var(--line);
+        border-radius:999px;padding:4px 12px;background:#fff}
+  .quran{direction:ltr}
+</style>
+<style>
+  :root{
+    --cream:#faf6ec; --card:#fffdf7; --ink:#1f2a24; --muted:#6b7a71;
+    --green:#14532d; --green-2:#1d6b3c; --gold:#b98a2e; --line:#e6dfcd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .draftbar{
+    background:#7c2d12; color:#fff; font-size:13px; font-weight:700;
+    text-align:center; padding:7px 12px; letter-spacing:.2px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+  header.hero{padding:30px 0 10px;text-align:center}
+  .brand{
+    display:inline-block;font-size:13px;font-weight:700;color:var(--green);
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;
+  }
+  h1{
+    font-size:clamp(26px,6vw,40px);line-height:1.35;margin:16px 0 10px;color:var(--green);
+  }
+  .sub{font-size:clamp(15px,4vw,18px);color:var(--muted);margin:0 auto;max-width:36em}
+  .freebadge{
+    display:inline-block;margin:6px 0 4px;padding:8px 16px;border-radius:999px;
+    background:#e8f3ea;border:1px solid #cfe4d5;color:#14532d;font-weight:800;font-size:15px;
+  }
+  .hero .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-weight:800;font-size:17px;padding:14px 24px;border-radius:14px;
+    background:var(--green);color:#fff;border:2px solid var(--green);
+    box-shadow:0 6px 18px rgba(20,83,45,.18);
+  }
+  .btn.ghost{background:transparent;color:var(--green);box-shadow:none}
+  .section{margin-top:44px}
+  .section h2{font-size:clamp(20px,5vw,26px);margin:0 0 6px;color:var(--green)}
+  .section .hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;
+    box-shadow:0 2px 10px rgba(31,42,36,.04);
+  }
+  .prow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+        padding:9px 0;border-bottom:1px dashed var(--line)}
+  .prow:last-child{border-bottom:0}
+  .plabel{font-size:15px;color:var(--muted);font-weight:600}
+  .pval{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .pval b{font-size:30px;color:var(--green);line-height:1;margin-inline-end:4px}
+  .pval small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-align:end}
+  .ratenote{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.8;border-top:1px dashed var(--line);padding-top:10px}
+  .tier-name{font-weight:800;font-size:17px;margin:0 0 8px;color:var(--ink)}
+  .note{font-size:13px;color:var(--muted);margin:14px 0 0}
+  
+  .days{display:grid;gap:10px}
+  .day{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+    display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+  }
+  .day .name{font-weight:800;color:var(--green);font-size:15px;white-space:nowrap;padding-top:2px}
+  .slots{display:flex;flex-wrap:wrap;gap:8px}
+  .slot{
+    background:#f1f7f2;border:1px solid #d8e8dc;border-radius:999px;
+    padding:5px 12px;font-weight:700;font-size:14px;color:#14532d;white-space:nowrap;
+  }
+  .slot small{font-weight:600;color:#6b7a71;font-size:12px;display:block}
+  .slot .dayhint{font-weight:700;color:var(--gold);font-size:12px;margin-inline-start:4px}
+  .czone{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.9}
+  .czone b{color:var(--ink);font-weight:700}
+  .czone .cw{white-space:nowrap;display:inline-block}
+  
+  ul.bullets{margin:0;padding-inline-start:20px}
+  ul.bullets li{margin:8px 0}
+  
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;position:relative;padding:12px 46px 12px 0;border-bottom:1px dashed var(--line);
+  }
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{
+    content:counter(s);position:absolute;inset-inline-start:0;top:12px;
+    width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+  }
+  footer{margin-top:46px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  .quran{font-family:'Amiri',serif;font-size:19px;color:var(--green);text-align:center;margin:26px 0 0}
+  .placeholder{background:#fde68a;padding:0 4px;border-radius:4px;color:#7c2d12;font-weight:700}
+
+  ul.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:18px 0 0}
+  ul.trust li{font-size:13px;font-weight:700;color:var(--green);background:#fff;border:1px solid var(--line);
+              border-radius:999px;padding:6px 12px}
+  ol.how{margin:0;padding:0 20px 0 0;line-height:2}
+  ol.how li{margin:0 0 10px}
+  ol.how li b{color:var(--green)}
+  .teach{margin:0;font-size:17px;line-height:2;color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="wrap"><a class="lang" href="../">العربية</a>
+  <header class="hero">
+    <div class="brand">Al-Imam Quran Academy · With the Quran we live</div>
+    <h1>One-to-one Quran memorisation online<br>One teacher for one student, at times in your own timezone</h1>
+    <p class="freebadge">The first lesson is free: we assess the student's level and set the memorisation and revision plan before you pay anything.</p>
+    <p class="sub">
+      For children and young people: memorisation, revision and recitation correction, with daily follow-up for the guardian: attendance, recitation errors, assessment, and a recording of every lesson.</p>
+    <div class="cta-row">
+      <a class="btn" id="wa-top" href="booking.html">Book your first lesson free</a>
+      <a class="btn ghost" href="#schedule">See the available times first</a>
+    </div>
+    <ul class="trust">
+      <li>The first lesson is free</li>
+      <li>One-to-one: one student and one teacher</li>
+      <li>Nothing is charged when you book</li>
+      <li>A recording of every lesson</li>
+    </ul>
+  </header>
+
+  <section class="section" id="first">
+    <h2>What happens in the first lesson?</h2>
+    <div class="card">
+      <ol class="how">
+        <li><b>We meet the student</b> We hear his recitation and learn what he has memorised and what needs correcting.</li>
+        <li><b>We set a clear plan</b> The weekly memorisation and revision portion, and a fixed time that suits you.</li>
+        <li><b>Follow-up begins</b> A recording of the recitation, an assessment of every lesson, and the guardian portal details.</li>
+      </ol>
+      <p class="note" style="margin:14px 0 0">The first lesson is completely free, and nothing is asked of you before you agree to the plan.</p>
+    </div>
+  </section>
+
+  <section class="section" id="who">
+    <h2>Who teaches?</h2>
+    <div class="card">
+      <p class="teach">A body of shaykhs and memorisers licensed in the Holy Quran — recitation, correction and individual follow-up for every student.</p>
+    </div>
+  </section>
+
+  <section class="section" id="prices">
+    <h2>Prices</h2>
+    <p class="hint">Lessons are one-to-one: one student with one teacher. One price for every student outside Egypt, shown in your own currency, and Egyptian pounds inside Egypt.</p>
+    <div class="grid two">
+      <div class="card">
+        <p class="tier-name">For students outside Egypt</p>
+        <div class="prow"><span class="plabel">Half an hour</span><span class="pval" id="abroad-half"><b>…</b></span></div>
+        <div class="prow"><span class="plabel">45-minute lesson</span><span class="pval" id="abroad-45"><b>…</b></span></div>
+        <p class="ratenote" id="abroad-note"></p>
+      </div>
+      <div class="card">
+        <p class="tier-name">For students inside Egypt</p>
+        <div class="prow"><span class="plabel">Half an hour</span><span class="pval"><b>60</b> EGP</span></div>
+        <div class="prow"><span class="plabel">A full hour</span><span class="pval"><b>100</b> EGP</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tier-name">Monthly packages</p>
+      <p class="hint" style="margin:0 0 6px">Pay in advance and save: an 8-lesson package at 5% off, 12 lessons at 10% off, 16 lessons at 15% off. A package starts with the first lesson and ends one month later, and unused lessons do not carry over.</p>
+      <p class="hint" style="margin:0">The package value is calculated in your currency on the booking page, after the site detects your connection country.</p>
+    </div>
+    <p class="note">
+      Times are available five days a week: Saturday, Sunday, Monday, Tuesday and Wednesday. Thursday and Friday are closed.</p>
+  </section>
+
+  <section class="section" id="schedule">
+    <h2>Lesson times — in your timezone</h2>
+    <p class="hint">
+      Lesson times are fixed in Cairo time. The table here converts them to your device's timezone, so a visitor opening the page from Riyadh, London or Toronto sees the correct hour.</p>
+    <div class="days" id="days">
+      <div class="card">Calculating the times in your timezone…</div>
+    </div>
+    <p class="czone" id="czone"></p>
+  </section>
+
+  <section class="section" id="get">
+    <h2>What the guardian gets</h2>
+    <div class="card">
+      <p class="hint" style="margin:0 0 12px">Every lesson builds on the one before it: the student starts from what he has memorised, we correct the recitation and add the new portion, so he and his guardian see the progress week by week.</p>
+      <ul class="bullets">
+        <li><b>Guardian portal</b> You sign in with your phone number and passcode to see your child's attendance, recurring errors, each lesson's assessment and the next assignment.</li>
+        <li><b>A recording of the recitation</b> You hear for yourself what your child recited in the lesson, and follow the progress week by week.</li>
+        <li><b>A daily portion in the app</b> The student revises from the mushaf and records his assignment from any device.</li>
+        <li><b>The free recitation room</b> A free space for recitation and repetition with no account, to try before you book.</li>
+      </ul>
+      <div class="cta-row" style="margin-top:16px;justify-content:flex-start">
+        <a class="btn ghost" href="https://welivequran.online/maqraa.html" target="_blank" rel="noopener">Try the free recitation room without an account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>How to start</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>Contact the academy with the student's name, age and level in memorisation.</li>
+        <li>The first lesson is free: we assess the level and set the memorisation and revision plan and the weekly portion.</li>
+        <li>We fix one weekly time, or more, from the times available in your timezone.</li>
+        <li>You receive the guardian portal details and follow along from the first lesson.</li>
+      </ol>
+      <div class="cta-row" style="margin-top:18px">
+        <a class="btn" id="wa-bottom" href="booking.html">Book your first lesson free</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="quran">﴿And We have certainly made the Quran easy for remembrance, so is there any who will remember?﴾</p>
+
+  <footer>
+    Al-Imam Quran Academy · With the Quran we live<br>
+    <span id="wa-line">Contact<span id="wa-label">Academy WhatsApp</span></span>
+    <p style="margin:10px 0 0;font-size:13px;opacity:.72;line-height:2">
+      <a href="https://welivequranacademy.online/General/" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">Teacher and supervision portal</a>
+      <span style="opacity:.5">·</span>
+      <a href="https://welivequranacademy.online/Guardian/" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">Guardian portal</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CAIRO_SLOTS = [
+    {day:6, name:"Saturday",   ranges:[[7,0,14,0],[23,0,25,0]]},
+    {day:0, name:"Sunday",   ranges:[[7,0,14,0],[23,0,25,0]]},
+    {day:1, name:"Monday", ranges:[[9,0,14,0],[17,0,18,0],[23,0,24,30]]},
+    {day:2, name:"Tuesday",ranges:[[8,0,13,30],[23,0,24,30]]},
+    {day:3, name:"Wednesday",ranges:[[8,0,13,0]]}
+  ];
+
+  var userTZ = "UTC";
+  try { userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch(e){}
+
+  var cairoFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone:"Africa/Cairo", hour12:false,
+    year:"numeric", month:"2-digit", day:"2-digit",
+    hour:"2-digit", minute:"2-digit", second:"2-digit"
+  });
+  function cairoOffsetMinutes(date){
+    var p = {};
+    cairoFmt.formatToParts(date).forEach(function(x){ p[x.type] = x.value; });
+    var asUTC = Date.UTC(+p.year, +p.month-1, +p.day, (+p.hour)%24, +p.minute, +p.second);
+    return (asUTC - date.getTime())/60000;
+  }
+
+  function cairoWallToDate(y, m, d, h, mi){
+    var target = Date.UTC(y, m, d, h, mi, 0);
+    var guess = target;
+    for (var i=0;i<3;i++){
+      var off = cairoOffsetMinutes(new Date(guess));
+      var next = target - off*60000;
+      if (next === guess) break;
+      guess = next;
+    }
+    return new Date(guess);
+  }
+
+  var dayFmt   = new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:userTZ, weekday:"long"});
+  var dateFmt  = new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:userTZ, day:"numeric", month:"long"});
+  var timeFmt  = new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:userTZ, hour:"numeric", minute:"2-digit", hour12:true});
+  var cairoTime= new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:"Africa/Cairo", hour:"numeric", minute:"2-digit", hour12:true});
+
+  var nowCairo = {};
+  new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(new Date()).forEach(function(x){ nowCairo[x.type]=x.value; });
+  var baseY = +nowCairo.year, baseM = +nowCairo.month-1, baseD = +nowCairo.day;
+
+  var host = document.getElementById("days");
+  host.innerHTML = "";
+  var shown = 0;
+
+  for (var k=0; k<7 && shown<5; k++){
+    var dObj = new Date(Date.UTC(baseY, baseM, baseD + k));
+    var y = dObj.getUTCFullYear(), m = dObj.getUTCMonth(), d = dObj.getUTCDate();
+    var wd = new Date(Date.UTC(y,m,d)).getUTCDay();
+    var conf = null;
+    for (var s=0;s<CAIRO_SLOTS.length;s++){ if (CAIRO_SLOTS[s].day === wd) { conf = CAIRO_SLOTS[s]; break; } }
+    if (!conf) continue;
+
+    var dayCard = document.createElement("div");
+    dayCard.className = "day";
+    var nameEl = document.createElement("div");
+    nameEl.className = "name";
+    var startCairo = cairoWallToDate(y, m, d, 12, 0);
+    var isToday = (k === 0);
+    nameEl.innerHTML = conf.name + (isToday ? " <span class='dayhint' style='font-size:12px'>· today</span>" : "") +
+      "<br><small style='font-weight:600;color:#6b7a71'>" + dateFmt.format(startCairo) + "</small>";
+    var slotsEl = document.createElement("div");
+    slotsEl.className = "slots";
+
+    conf.ranges.forEach(function(r){
+      var endH = r[2], endM = r[3], endDayShift = 0;
+      if (endH >= 24){ endH -= 24; endDayShift = 1; }
+      var st = cairoWallToDate(y, m, d, r[0], r[1]);
+      var en = cairoWallToDate(y, m, d + endDayShift, endH, endM);
+
+      var chip = document.createElement("span");
+      chip.className = "slot";
+      var sDay = dayFmt.format(st), eDay = dayFmt.format(en);
+      var notes = [];
+      if (sDay !== conf.name) notes.push("day" + sDay + " in your area");
+      if (eDay !== sDay) notes.push("up to" + eDay);
+      chip.innerHTML = timeFmt.format(st) + " – " + timeFmt.format(en) +
+        (notes.length ? " <span class='dayhint'>" + notes.join(" · ") + "</span>" : "");
+      slotsEl.appendChild(chip);
+
+    });
+
+    dayCard.appendChild(nameEl);
+    dayCard.appendChild(slotsEl);
+    host.appendChild(dayCard);
+    shown++;
+  }
+
+  var TZ_CITY_AR = {"Asia/Riyadh":"Riyadh", "Asia/Jeddah":"Jeddah", "Asia/Dubai":"Dubai", "Asia/Qatar":"Doha",
+    "Asia/Kuwait":"Kuwait", "Asia/Bahrain":"Manama", "Asia/Muscat":"Muscat", "Asia/Amman":"Amman",
+    "Asia/Beirut":"Beirut", "Asia/Baghdad":"Baghdad", "Asia/Damascus":"Damascus", "Asia/Aden":"Aden",
+    "Asia/Karachi":"Karachi", "Asia/Kolkata":"Kolkata", "Asia/Calcutta":"Kolkata", "Asia/Dhaka":"Dhaka",
+    "Asia/Kuala_Lumpur":"Kuala Lumpur", "Asia/Jakarta":"Jakarta", "Asia/Singapore":"Singapore",
+    "Asia/Istanbul":"Istanbul", "Africa/Cairo":"Cairo", "Africa/Alexandria":"Alexandria",
+    "Africa/Khartoum":"Khartoum", "Africa/Tunis":"Tunisia", "Africa/Algiers":"Algeria", "Africa/Casablanca":"Casablanca",
+    "Africa/Tripoli":"Tripoli", "Africa/Lagos":"Lagos", "Africa/Nairobi":"Nairobi", "Africa/Johannesburg":"Johannesburg",
+    "Europe/London":"London", "Europe/Paris":"Paris", "Europe/Berlin":"Berlin", "Europe/Amsterdam":"Amsterdam",
+    "Europe/Brussels":"Brussels", "Europe/Madrid":"Madrid", "Europe/Rome":"Rome", "Europe/Stockholm":"Stockholm",
+    "Europe/Oslo":"Oslo", "Europe/Copenhagen":"Copenhagen", "Europe/Zurich":"Zurich", "Europe/Vienna":"Vienna",
+    "Europe/Moscow":"Moscow", "America/Toronto":"Toronto", "America/Vancouver":"Vancouver", "America/Montreal":"Montreal",
+    "America/New_York":"New York", "America/Chicago":"Chicago", "America/Los_Angeles":"Los Angeles",
+    "America/Edmonton":"Edmonton", "America/Calgary":"Calgary", "Australia/Sydney":"Sydney", "Australia/Melbourne":"Melbourne"};
+  var tzCity = TZ_CITY_AR[userTZ] || "";
+  document.getElementById("czone").innerHTML =
+    "<b>Thursday and Friday are closed</b> The times above are shown in your device's timezone." +
+    (tzCity ? " (Your current time" + tzCity + ")" : "") +
+    ", fixed in the academy's schedule in Cairo time, and shown automatically in each visitor's own timezone";
+
+  var ANCHOR = { half: 4, forty5: 5.9 };
+
+  var PEG = { SAR:3.75, AED:3.6725, QAR:3.64, BHD:0.376, OMR:0.384497, JOD:0.709 };
+
+  var SAR_AMOUNTS = { half: 15, forty5: 22 };
+
+  var FLOAT = { USD:1, EUR:0.920685, GBP:0.768903, CAD:1.42507, AUD:1.521058,
+                SEK:10.349175, NOK:9.864715, DKK:6.887608, CHF:0.855539,
+                TRY:51.078728, KWD:0.308718 };
+  var RATES_DATE = "2026-12-09";
+
+  var SYM = { SAR:"SAR", AED:"AED", QAR:"QAR", BHD:"BHD", OMR:"OMR", JOD:"JOD",
+              USD:"$", EUR:"€", GBP:"£", CAD:"C$", AUD:"A$", SEK:"kr",
+              NOK:"kr", DKK:"kr", CHF:"CHF", TRY:"₺", KWD:"KWD" };
+
+  function currencyFromTZ(tz){
+    if (!tz) return "USD";
+    if (tz === "Africa/Cairo") return "EGP";
+    var map = {
+      "Asia/Riyadh":"SAR", "Asia/Dubai":"AED", "Asia/Qatar":"QAR", "Asia/Kuwait":"KWD",
+      "Asia/Bahrain":"BHD", "Asia/Muscat":"OMR", "Asia/Amman":"JOD",
+      "Europe/London":"GBP", "Europe/Belfast":"GBP", "Europe/Dublin":"EUR",
+      "Europe/Stockholm":"SEK", "Europe/Oslo":"NOK", "Europe/Copenhagen":"DKK",
+      "Europe/Zurich":"CHF", "Europe/Istanbul":"TRY",
+      "America/Toronto":"CAD", "America/Vancouver":"CAD", "America/Edmonton":"CAD",
+      "America/Winnipeg":"CAD", "America/Halifax":"CAD", "America/Regina":"CAD",
+      "America/St_Johns":"CAD", "America/Montreal":"CAD",
+      "Australia/Sydney":"AUD", "Australia/Melbourne":"AUD", "Australia/Brisbane":"AUD",
+      "Australia/Perth":"AUD", "Australia/Adelaide":"AUD"
+    };
+    if (map[tz]) return map[tz];
+    if (/^Europe\//.test(tz)) return "EUR";
+    return "USD";
+  }
+
+  function fmtAmount(v, cur){
+    var dec = (cur === "KWD" || cur === "BHD" || cur === "OMR" || cur === "JOD") ? 2 : 2;
+    var out = v.toFixed(dec);
+    if (out.indexOf(".") > -1) out = out.replace(/0+$/,"").replace(/\.$/,"");
+    return out;
+  }
+
+  function renderPrices(){
+    var cur = currencyFromTZ(userTZ);
+    if (cur === "EGP") cur = "USD";   // inside Egypt the Egyptian pound card applies, and abroad the price is shown in dollarsvar half, forty5, note, pegged = !!PEG[cur];
+
+    if (cur === "SAR"){
+      half = SAR_AMOUNTS.half; forty5 = SAR_AMOUNTS.forty5;
+    } else if (pegged){
+      half = ANCHOR.half * PEG[cur]; forty5 = ANCHOR.forty5 * PEG[cur];
+    } else {
+      var r = FLOAT[cur] || 1;
+      half = ANCHOR.half * r; forty5 = ANCHOR.forty5 * r;
+    }
+
+    var sym = SYM[cur] || cur;
+    var usdLine = (cur === "USD") ? "" : "= 4 dollars";
+    var usdLine45 = (cur === "USD") ? "" : "= 5.90 dollars";
+
+    if (pegged){
+      note = "The base price in dollars4 dollars for half an hour and5.90 dollars per lesson45 minute<br>" +
+             "The official pegged rate1 dollar= " + fmtAmount(PEG[cur], cur) + " " + sym + ", so the price does not move with market swings";
+    } else {
+      var d = new Date(RATES_DATE + "T12:00:00Z");
+      var dTxt = new Intl.DateTimeFormat("en-GB-u-nu-latn", {day:"numeric", month:"long", year:"numeric"}).format(d);
+      note = "The base price in dollars4 dollars for half an hour and5.90 dollars per lesson45 minute<br>" +
+             "converted at" + dTxt + ", with the dollar price as the base";
+    }
+
+    document.getElementById("abroad-half").innerHTML =
+      "<b>" + fmtAmount(half, cur) + "</b> " + sym + (usdLine ? "<small>" + usdLine + "</small>" : "");
+    document.getElementById("abroad-45").innerHTML =
+      "<b>" + fmtAmount(forty5, cur) + "</b> " + sym + (usdLine45 ? "<small>" + usdLine45 + "</small>" : "");
+    document.getElementById("abroad-note").innerHTML = note;
+  }
+  renderPrices();
+
+  try {
+    fetch("rates.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.rates) return;
+        Object.keys(d.rates).forEach(function(k){ if (!PEG[k]) FLOAT[k] = d.rates[k]; });
+        if (d.date) RATES_DATE = d.date;
+        renderPrices();
+      }).catch(function(){});
+  } catch(e){}
+
+  var WA_NUMBER = (window.ACADEMY_SETTINGS && window.ACADEMY_SETTINGS.academy_whatsapp) || "201068631966";
+  var MSG = "Peace be upon you, I would like to book a memorisation lesson for my son/my daughter. Name… , age… , level… , and a time that suits me…";
+  var waLine = document.getElementById("wa-line");
+  var waLabel = document.getElementById("wa-label");
+  if (WA_NUMBER && waLabel){
+    var waShown = WA_NUMBER.charAt(0) === '+' ? WA_NUMBER : '+' + WA_NUMBER;
+    waLabel.innerHTML += ' <span dir="ltr" style="display:inline-block;unicode-bidi:isolate">' + waShown + '</span>';
+  } else if (waLine){
+    waLine.style.display = "none";
+  }
+  var links = [document.getElementById("wa-top"), document.getElementById("wa-bottom")];
+  links.forEach(function(a){
+    if (WA_NUMBER){
+      a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(MSG);
+      a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.href = "#"; a.setAttribute("aria-disabled","true"); a.style.opacity = ".55";
+      a.addEventListener("click", function(ev){ ev.preventDefault(); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
