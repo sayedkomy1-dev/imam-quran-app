@@ -15,10 +15,9 @@
   .pkg{text-align:left}
   .geo b,.geo small{text-align:left}
   .chip small{direction:ltr}
-  .lang{position:absolute;top:14px;inset-inline-end:14px;font-size:13px;font-weight:700;
+  .lang{display:inline-block;margin:6px 0 0;font-size:13px;font-weight:700;
         color:var(--green);text-decoration:none;border:1px solid var(--line);
         border-radius:999px;padding:4px 12px;background:#fff}
-  .wrap{position:relative}
   input,textarea,select{direction:ltr;text-align:left}
 </style>
 <style>
@@ -110,9 +109,9 @@
   }
   function fail(m){ var e=$("err"); e.textContent=arabicError(m); show(e); hide($("filters")); hide($("empty")); }
 
-  var dayFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:CAIRO, weekday:"long", day:"numeric", month:"long"});
-  var timeFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:CAIRO, hour:"numeric", minute:"2-digit", hour12:true});
-  var localFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {hour:"numeric", minute:"2-digit", hour12:true});
+  var dayFmt = new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:CAIRO, weekday:"long", day:"numeric", month:"long"});
+  var timeFmt = new Intl.DateTimeFormat("en-GB-u-nu-latn", {timeZone:CAIRO, hour:"numeric", minute:"2-digit", hour12:true});
+  var localFmt = new Intl.DateTimeFormat("en-GB-u-nu-latn", {hour:"numeric", minute:"2-digit", hour12:true});
   var STATUS = {pending:"Awaiting confirmation", confirmed:"Confirmed", cancelled:"Cancelled", completed:"Completed", no_show:"No-show"};
   var PAY = {unpaid:"Unpaid", pending:"Payment pending", paid:"Paid", waived:"Waived"};
   var COUNTRY_AR = {SA:"Saudi Arabia", AE:"United Arab Emirates", QA:"Qatar", KW:"Kuwait", BH:"Bahrain", OM:"Oman", JO:"Jordan",
@@ -122,7 +121,18 @@
     MY:"Malaysia", ID:"Indonesia", PK:"Pakistan", IN:"India", BD:"Bangladesh", NG:"Nigeria", KE:"Kenya",
     ZA:"South Africa", RU:"Russia", SG:"Singapore", JP:"Japan", KR:"South Korea", CN:"China",
     IE:"Ireland", CH:"Switzerland", AT:"Austria", NO:"Norway", DK:"Denmark", FI:"Finland", PL:"Poland"};
-  function countryAr(c){ return c ? (COUNTRY_AR[c] || c) : ""; }
+  var COUNTRY_EN = (function(){
+    var o = {}, dn = null;
+    try { dn = new Intl.DisplayNames(["en"], {type:"region"}); } catch(e) {}
+    Object.keys(COUNTRY_AR).forEach(function(k){
+      var v = null;
+      try { v = dn && dn.of(k); } catch(e) {}
+      o[k] = v || k;
+    });
+    return o;
+  })();
+
+  function countryAr(c){ return c ? (COUNTRY_EN[c] || c) : ""; }
 
   async function boot(){
     if (!window.supabase || !window.supabase.createClient){ show($("authNeeded")); return; }
