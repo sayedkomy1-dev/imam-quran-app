@@ -110,6 +110,7 @@
   <section id="slotsCard" class="card hide">
     <h2 style="margin:0 0 4px;font-size:18px;color:var(--green)">Available times</h2>
     <p class="muted" id="slotHint">All times are shown in your device's timezone.</p>
+    <p class="muted" style="margin:0 0 8px"><b style="color:var(--green)">The first lesson is completely free</b> for the first booking from your WhatsApp number; later lessons are at the price shown.</p>
     <div id="days"></div>
   </section>
 
@@ -497,7 +498,9 @@
       var pkgLine = (out.package_lessons && Number(out.package_lessons) > 0)
         ? "<br>Package: <b>" + lessonsLabel(out.package_lessons) + "</b> · Total: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>" +
           (out.package_expires_at ? " · Valid until <b>" + dayFmt.format(new Date(out.package_expires_at)) + "</b>" : "")
-        : "<br>Price: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>";
+        : (Number(out.amount) === 0
+            ? "<br>Price: <b>Free</b> · the first lesson is free and nothing is paid"
+            : "<br>Price: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>");
       var countryLine = out.country ? "<br>Connection country: <b>" + (COUNTRY_EN[out.country] || out.country) + "</b>" : "";
       $("doneSummary").innerHTML = "Time: <b>" + dayFmt.format(new Date(out.slot_start)) + " — " + timeFmt.format(new Date(out.slot_start)) + "</b> your time" +
         "<br>Duration: <b>" + out.duration_minutes + " minute</b>" + pkgLine + countryLine +
