@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy bookings — Al-Imam Quran Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* English build: LTR overrides */
+  html[dir="ltr"] body{text-align:left}
+  ol.steps li{padding:12px 0 12px 46px}
+  ol.steps li .num{left:0;right:auto}
+  .pkg{text-align:left}
+  .geo b,.geo small{text-align:left}
+  .chip small{direction:ltr}
+  .lang{position:absolute;top:14px;inset-inline-end:14px;font-size:13px;font-weight:700;
+        color:var(--green);text-decoration:none;border:1px solid var(--line);
+        border-radius:999px;padding:4px 12px;background:#fff}
+  .wrap{position:relative}
+  input,textarea,select{direction:ltr;text-align:left}
+</style>
+<style>
+  :root{--cream:#faf6ec;--card:#fffdf7;--ink:#1f2a24;--muted:#6b7a71;--green:#14532d;--gold:#b98a2e;--line:#e6dfcd;--bad:#8a2b1f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px 60px}
+  header{padding:24px 0 6px}
+  h1{font-size:clamp(20px,5vw,28px);color:var(--green);margin:8px 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+  .pill{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .pill.on{background:var(--green);border-color:var(--green);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(31,42,36,.04)}
+  .when{font-weight:800;color:var(--green);font-size:16px;margin:0}
+  .when small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+  .grid{display:grid;gap:6px;margin-top:10px;font-size:14px}
+  .grid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
+  .grid div:last-child{border-bottom:0}
+  .grid b{font-weight:700}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .t-pending{background:#fdf3d8;color:#7c5b12}
+  .t-confirmed{background:#e8f3ea;color:#14532d}
+  .t-cancelled{background:#f3e6e4;color:#8a2b1f}
+  .t-paid{background:#e8f3ea;color:#14532d}
+  .t-unpaid{background:#f3e6e4;color:#8a2b1f}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button.act, a.act{font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.act.primary, a.act.primary{background:var(--green);border-color:var(--green);color:#fff}
+  button.act.danger, a.act.danger{color:var(--bad);border-color:#e8cfca}
+  button.act[disabled], a.act[disabled]{opacity:.5;cursor:not-allowed}
+  .empty{color:var(--muted);text-align:center;padding:26px 0}
+  .err{background:#fdecea;border:1px solid #f3c9c2;color:var(--bad);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:14px;font-weight:700}
+  .notice{background:#fffaf0;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px;color:#7c5b12}
+  a.btn{display:inline-block;text-decoration:none;font-weight:800;background:var(--green);color:#fff;padding:12px 20px;border-radius:12px;margin-top:12px}
+  .hide{display:none}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap"><a class="lang" href="../booking-admin.html">العربية</a>
+  <header>
+    <h1>Academy bookings</h1>
+    <p class="sub">Every booking request received from the booking page, with the student's details, the time and the payment status. This page is for the academy owner only.</p>
+  </header>
+
+  <div id="authNeeded" class="notice hide">
+    This page requires signing in with the academy account.
+    <br><a class="btn" href="https://welivequran.online/">Sign in from the app, then return</a>
+  </div>
+
+  <div class="bar hide" id="filters">
+    <button class="pill on" data-filter="">All</button>
+    <button class="pill" data-filter="pending">Awaiting confirmation</button>
+    <button class="pill" data-filter="confirmed">Confirmed</button>
+    <button class="pill" data-filter="cancelled">Cancelled</button>
+  </div>
+
+  <div id="err" class="err hide"></div>
+  <div id="list"></div>
+  <div id="empty" class="empty hide">No bookings in this status.</div>
+
+  <footer>Al-Imam Quran Academy · With the Quran we live</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  "use strict";
+  var CFG = {
+    supabaseUrl: "https://svtcntalwfmexthcnvqe.supabase.co",   // the official project
+    publishableKey: "sb_publishable_qYw8VdT1IXQ5WsdB2rhtEA_F6dSAN-j",
+    academySlug: "imam-academy"
+  };
+  var CAIRO = "Africa/Cairo";
+  var client = null, state = {workspace:null, rows:[], filter:""};
+
+  function $(id){ return document.getElementById(id); }
+  function show(e){ e.classList.remove("hide"); }
+  function hide(e){ e.classList.add("hide"); }
+  function arabicError(msg){
+    var map = {
+      "ACADEMY_ACCESS_REQUIRED": "This account is not authorised to view this academy's bookings.",
+      "ACADEMY_OWNER_REQUIRED": "This account is not authorised to modify bookings.",
+      "BOOKING_NOT_FOUND": "This booking was not found."
+    };
+    for (var k in map){ if (String(msg).indexOf(k) !== -1) return map[k]; }
+    return msg;
+  }
+  function fail(m){ var e=$("err"); e.textContent=arabicError(m); show(e); hide($("filters")); hide($("empty")); }
+
+  var dayFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:CAIRO, weekday:"long", day:"numeric", month:"long"});
+  var timeFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:CAIRO, hour:"numeric", minute:"2-digit", hour12:true});
+  var localFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {hour:"numeric", minute:"2-digit", hour12:true});
+  var STATUS = {pending:"Awaiting confirmation", confirmed:"Confirmed", cancelled:"Cancelled", completed:"Completed", no_show:"No-show"};
+  var PAY = {unpaid:"Unpaid", pending:"Payment pending", paid:"Paid", waived:"Waived"};
+  var COUNTRY_AR = {SA:"Saudi Arabia", AE:"United Arab Emirates", QA:"Qatar", KW:"Kuwait", BH:"Bahrain", OM:"Oman", JO:"Jordan",
+    EG:"Egypt", GB:"United Kingdom", FR:"France", DE:"Germany", NL:"Netherlands", SE:"Sweden", IT:"Italy", ES:"Spain",
+    BE:"Belgium", TR:"Türkiye", US:"United States", CA:"Canada", AU:"Australia", SD:"Sudan", DZ:"Algeria",
+    MA:"Morocco", TN:"Tunisia", LY:"Libya", IQ:"Iraq", SY:"Syria", LB:"Lebanon", YE:"Yemen", PS:"Palestine",
+    MY:"Malaysia", ID:"Indonesia", PK:"Pakistan", IN:"India", BD:"Bangladesh", NG:"Nigeria", KE:"Kenya",
+    ZA:"South Africa", RU:"Russia", SG:"Singapore", JP:"Japan", KR:"South Korea", CN:"China",
+    IE:"Ireland", CH:"Switzerland", AT:"Austria", NO:"Norway", DK:"Denmark", FI:"Finland", PL:"Poland"};
+  function countryAr(c){ return c ? (COUNTRY_AR[c] || c) : ""; }
+
+  async function boot(){
+    if (!window.supabase || !window.supabase.createClient){ show($("authNeeded")); return; }
+    client = window.supabase.createClient(CFG.supabaseUrl, CFG.publishableKey);
+    var sess = await client.auth.getSession();
+    if (!sess || !sess.data || !sess.data.session){ show($("authNeeded")); return; }
+    try {
+      var ws = await client.rpc("quran_academy_my_workspaces");
+      if (ws.error) throw new Error(ws.error.message);
+      var list = (ws.data && ws.data.workspaces) || [];
+      var pick = list.find(function(w){ return w.slug === CFG.academySlug; }) || list[0];
+      if (!pick) throw new Error("No academy is linked to your account.");
+      state.workspace = pick;
+      show($("filters"));
+      await load();
+    } catch(e){ fail("Could not load permissions: " + e.message); }
+  }
+
+  async function load(){
+    hide($("err"));
+    var res = await client.rpc("quran_academy_bookings_list", {
+      p_academy_id: state.workspace.id,
+      p_status: state.filter || null,
+      p_limit: 100
+    });
+    if (res.error){ fail("Could not load the bookings: " + res.error.message); return; }
+    state.rows = res.data || [];
+    render();
+  }
+
+  function render(){
+    var host = $("list");
+    host.innerHTML = "";
+    if (!state.rows.length){ show($("empty")); return; }
+    hide($("empty"));
+    state.rows.forEach(function(b){
+      var start = new Date(b.slot_start);
+      var card = document.createElement("div");
+      card.className = "card";
+      var statusKey = b.status || "pending";
+      card.innerHTML =
+        '<p class="when">' + dayFmt.format(start) + ' — ' + timeFmt.format(start) +
+          '<small>Cairo time · ' + localFmt.format(start) + ' your device time · ' + b.duration_minutes + ' minute</small></p>' +
+        '<div class="grid">' +
+          '<div><span>Student</span><b>' + esc(b.student_name) + (b.student_age ? ' · ' + b.student_age + ' year' : '') + '</b></div>' +
+          '<div><span>Guardian</span><b>' + esc(b.guardian_name) + '</b></div>' +
+          '<div><span>WhatsApp</span><b dir="ltr">' + esc(b.guardian_phone) + '</b></div>' +
+          (b.detected_country ? '<div><span>Connection country</span><b>' + esc(countryAr(b.detected_country)) + geoLabel(b.geo_source) + '</b></div>' : '') +
+          (b.country && b.country !== b.detected_country ? '<div><span>Country entered manually</span><b>' + esc(countryAr(b.country)) + '</b></div>' : '') +
+          '<div><span>' + (Number(b.package_lessons) > 0 ? 'Package' : 'Price') + '</span><b>' +
+            (Number(b.package_lessons) > 0 ? 'Package ' + lessonsLabel(b.package_lessons) + ' · ' : '') +
+            moneyLabel(b.amount, b.currency) + '</b></div>' +
+          (Array.isArray(b.adjustments) && b.adjustments.length ? adjustmentRows(b) : '') +
+          (b.package_expires_at ? '<div><span>Package validity</span><b>' + dayFmt.format(new Date(b.package_expires_at)) + '</b></div>' : '') +
+          (b.note ? '<div><span>Note</span><b>' + esc(b.note) + '</b></div>' : '') +
+          '<div><span>Booking reference</span><b dir="ltr">' + esc(b.reference) + '</b></div>' +
+        '</div>' +
+        '<div class="acts">' +
+          '<span class="tag t-' + statusKey + '">' + (STATUS[statusKey] || statusKey) + '</span>' +
+          '<span class="tag t-' + (b.payment_status === "paid" ? "paid" : "unpaid") + '">' + (PAY[b.payment_status] || b.payment_status) + '</span>' +
+        '</div>' +
+        '<div class="acts" data-ref="' + esc(b.reference) + '"></div>';
+      var acts = card.querySelector(".acts[data-ref]");
+      if (statusKey === "pending"){
+        acts.appendChild(btn("Confirm the booking", "primary", function(){ setStatus(b, "confirmed", null); }));
+        acts.appendChild(btn("Cancel", "danger", function(){ setStatus(b, "cancelled", null); }));
+      }
+      if (statusKey === "confirmed"){
+        acts.appendChild(btn("Lesson completed", "", function(){ setStatus(b, "completed", null); }));
+        acts.appendChild(btn("No-show", "", function(){ setStatus(b, "no_show", null); }));
+        acts.appendChild(btn("Cancel", "danger", function(){ setStatus(b, "cancelled", null); }));
+      }
+      if (b.payment_status !== "paid" && statusKey !== "cancelled"){
+        acts.appendChild(btn("Record payment", "", function(){ setStatus(b, b.status, "paid"); }));
+      }
+      if (statusKey !== "cancelled"){
+        acts.appendChild(btn("Adjust the amount", "", function(){ openAdjust(card, b); }));
+      }
+      var wa = document.createElement("a");
+      wa.className = "act";
+      wa.style.cssText = "text-decoration:none;display:inline-block";
+      wa.href = "https://wa.me/" + String(b.guardian_phone).replace(/[^0-9]/g,"") + "?text=" + encodeURIComponent("Peace be upon you, regarding booking " + b.reference);
+      wa.target = "_blank"; wa.rel = "noopener";
+      wa.textContent = "Guardian WhatsApp";
+      acts.appendChild(wa);
+      host.appendChild(card);
+    });
+  }
+
+  function btn(label, cls, fn){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "act " + (cls||"");
+    b.textContent = label;
+    b.addEventListener("click", function(){
+      b.disabled = true;
+      Promise.resolve(fn()).finally(function(){ b.disabled = false; });
+    });
+    return b;
+  }
+
+  async function setStatus(row, status, payment){
+    hide($("err"));
+    var res = await client.rpc("quran_academy_booking_set_status", {
+      p_booking_id: row.id,
+      p_status: status || null,
+      p_payment_status: payment || null
+    });
+    if (res.error){ fail("Could not update the booking: " + res.error.message); return; }
+    await load();
+  }
+
+  function lessonsLabel(n){
+    var k = Number(n);
+    return (k >= 3 && k <= 10) ? (k + " lessons") : (k + " lesson");
+  }
+
+  function moneyLabel(amount, currency){
+    var n = Number(amount);
+    if (currency === "EGP") return n.toFixed(0) + " EGP";
+    return '<span dir="ltr" style="display:inline-block;unicode-bidi:isolate">$' + n.toFixed(2) + '</span>';
+  }
+
+  function geoLabel(src){
+    var map = {edge: " · from the edge", ip: " · from the connection address", timezone: " · from the device timezone", none: " · Not set"};
+    return map[src] || "";
+  }
+
+  function adjustmentRows(b){
+    var last = b.adjustments[0];
+    var when = dayFmt.format(new Date(last.created_at));
+    return '<div><span>Adjust the amount</span><b>' + moneyLabel(last.old_amount, last.currency) + ' ← ' +
+      moneyLabel(last.new_amount, last.currency) + '</b></div>' +
+      '<div><span>Reason for the adjustment</span><b>' + (last.reason ? esc(last.reason) : '—') + '</b></div>' +
+      '<div><span>adjusted it</span><b>' + (last.adjusted_by_email ? esc(last.adjusted_by_email) : 'Academy owner') +
+      ' · ' + when + '</b></div>' +
+      (b.adjustments.length > 1 ? '<div><span>Number of adjustments</span><b>' + b.adjustments.length + '</b></div>' : '');
+  }
+
+  function openAdjust(card, b){
+    if (card.querySelector('.adjust')) return;
+    var box = document.createElement('div');
+    box.className = 'adjust';
+    box.style.cssText = 'margin-top:10px;display:flex;flex-direction:column;gap:6px';
+    box.innerHTML =
+      '<label style="font-size:13px;font-weight:700">New amount (' + esc(b.currency) + ')</label>' +
+      '<input class="adj-amount" type="number" step="0.01" min="0.01" value="' + Number(b.amount).toFixed(2) + '" style="font-family:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px">' +
+      '<label style="font-size:13px;font-weight:700">Reason for the adjustment</label>' +
+      '<input class="adj-reason" maxlength="300" placeholder="Example: the client was behind VPN so it showed the Egypt price" style="font-family:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px">' +
+      '<div class="acts" style="margin-top:4px"></div>';
+    var actions = box.querySelector('.acts');
+    actions.appendChild(btn('Save the adjustment', 'primary', function(){
+      var amount = Number(box.querySelector('.adj-amount').value);
+      var reason = box.querySelector('.adj-reason').value.trim();
+      return adjust(b, amount, reason, box);
+    }));
+    actions.appendChild(btn('Cancel', '', function(){ box.remove(); }));
+    card.appendChild(box);
+    box.querySelector('.adj-amount').focus();
+  }
+
+  async function adjust(row, amount, reason, box){
+    hide($("err"));
+    if (!amount || amount <= 0){ fail("Enter a valid amount greater than zero."); return; }
+    var res = await client.rpc("quran_academy_booking_adjust_amount", {
+      p_booking_id: row.id,
+      p_amount: amount,
+      p_reason: reason || null
+    });
+    if (res.error){ fail("Could not change the amount: " + res.error.message); return; }
+    box.remove();
+    await load();
+  }
+
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#filters .pill"), function(p){
+    p.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#filters .pill"), function(x){ x.classList.remove("on"); });
+      p.classList.add("on");
+      state.filter = p.getAttribute("data-filter");
+      load();
+    });
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
