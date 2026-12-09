@@ -65,6 +65,7 @@
   .pkg[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px rgba(20,83,45,.12)}
   .pkgnote{font-size:12.5px;color:var(--muted);margin:2px 0 12px}
 
+  .req{color:#b42318;font-weight:800}
 </style>
 </head>
 <body>
@@ -103,7 +104,7 @@
     </div>
     <div class="row two">
       <div><label for="guardianName">اسم ولي الأمر (اختياري)</label><input id="guardianName" autocomplete="name" maxlength="80"></div>
-      <div><label for="guardianPhone">رقم الواتساب (اختياري)</label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
+      <div><label for="guardianPhone">رقم الواتساب <span class="req">*</span></label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
     </div>
     <label>بلد الاتصال</label>
     <div class="geo">
@@ -448,6 +449,7 @@
       p_note: $("note").value.trim() || null
     };
 
+    if (!/^\+?[0-9]{8,15}$/.test(payload.p_guardian_phone.replace(/[\s\-()]/g,""))) return fail("اكتب رقم واتساب صحيح بصيغة دولية، مثال +9665… — به توصل رسالة الأكاديمية.");
     $("submitBtn").disabled = true;
     $("submitBtn").textContent = "جارٍ الحجز…";
     try {
