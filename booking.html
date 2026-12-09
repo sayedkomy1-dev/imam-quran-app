@@ -12,7 +12,8 @@
   :root{--cream:#faf6ec;--card:#fffdf7;--ink:#1f2a24;--muted:#6b7a71;--green:#14532d;--green2:#1d6b3c;--gold:#b98a2e;--line:#e6dfcd;--bad:#8a2b1f}
   *{box-sizing:border-box}
   body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+  .draftbar{background:#7c2d12;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:7px 12px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
   header{padding:26px 0 6px;text-align:center}
   .brand{display:inline-block;font-size:13px;font-weight:700;color:var(--green);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px}
   h1{font-size:clamp(22px,5.4vw,32px);color:var(--green);margin:14px 0 8px;line-height:1.4}
@@ -67,6 +68,8 @@
 </style>
 </head>
 <body>
+<div class="draftbar" id="draftbar">نسخة للمراجعة — الحجز متصل بقاعدة بيانات التجربة، ولم يُنشر على الموقع</div>
+
 <div class="wrap">
   <header>
     <div class="brand">أكاديمية الإمام لتحفيظ القرآن الكريم · بالقرآن نحيا</div>
@@ -95,12 +98,12 @@
     <div class="pkgs" id="pkgs"></div>
     <p class="pkgnote">الباقة تبدأ من أول حصة وتنتهي بعد شهر من بدايتها، والحصص غير المستخدمة لا تُرحَّل إلى الشهر التالي.</p>
     <div class="row two">
-      <div><label for="studentName">اسم الطالب</label><input id="studentName" autocomplete="name" maxlength="80"></div>
-      <div><label for="studentAge">سن الطالب</label><input id="studentAge" type="number" min="4" max="90" inputmode="numeric"></div>
+      <div><label for="studentName">اسم الطالب (اختياري)</label><input id="studentName" autocomplete="name" maxlength="80"></div>
+      <div><label for="studentAge">سن الطالب (اختياري)</label><input id="studentAge" type="number" min="4" max="90" inputmode="numeric"></div>
     </div>
     <div class="row two">
-      <div><label for="guardianName">اسم ولي الأمر</label><input id="guardianName" autocomplete="name" maxlength="80"></div>
-      <div><label for="guardianPhone">رقم الواتساب (بدولة الإقامة)</label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
+      <div><label for="guardianName">اسم ولي الأمر (اختياري)</label><input id="guardianName" autocomplete="name" maxlength="80"></div>
+      <div><label for="guardianPhone">رقم الواتساب (اختياري)</label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
     </div>
     <label>بلد الاتصال</label>
     <div class="geo">
@@ -444,9 +447,6 @@
       p_package_lessons: state.pkg || 0,
       p_note: $("note").value.trim() || null
     };
-    if (payload.p_student_name.length < 2) return fail("يرجى كتابة اسم الطالب.");
-    if (payload.p_guardian_name.length < 2) return fail("يرجى كتابة اسم ولي الأمر.");
-    if (!/^\+?[0-9]{8,15}$/.test(payload.p_guardian_phone.replace(/[\s\-()]/g,""))) return fail("يجب أن يكون رقم الواتساب بصيغة دولية، مثال +9665…");
 
     $("submitBtn").disabled = true;
     $("submitBtn").textContent = "جارٍ الحجز…";
