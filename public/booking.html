@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احجز حصتك — أكاديمية الإمام لتحفيظ القرآن الكريم</title>
+<meta name="description" content="مواعيد متاحة فعليًا من جدول المحفظ، بتوقيتك أنت. احجز حصتك الفردية الأولى مجانًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#faf6ec;--card:#fffdf7;--ink:#1f2a24;--muted:#6b7a71;--green:#14532d;--green2:#1d6b3c;--gold:#b98a2e;--line:#e6dfcd;--bad:#8a2b1f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+  header{padding:26px 0 6px;text-align:center}
+  .brand{display:inline-block;font-size:13px;font-weight:700;color:var(--green);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px}
+  h1{font-size:clamp(22px,5.4vw,32px);color:var(--green);margin:14px 0 8px;line-height:1.4}
+  .sub{color:var(--muted);margin:0 auto;max-width:34em;font-size:15px}
+  .steps{display:flex;gap:8px;justify-content:center;margin:20px 0 6px;flex-wrap:wrap}
+  .step{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .step.on{background:var(--green);border-color:var(--green);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 2px 10px rgba(31,42,36,.04)}
+  .day{margin-top:12px}
+  .day h3{margin:0 0 8px;font-size:15px;color:var(--green)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;border:1px solid #d8e8dc;background:#f1f7f2;color:#14532d;cursor:pointer}
+  .chip small{display:block;font-size:11px;font-weight:600;color:#6b7a71}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .chip[aria-pressed="true"] small{color:#d9e8de}
+  .chip:disabled{opacity:.45;cursor:not-allowed}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+  input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  textarea{min-height:74px;resize:vertical}
+  .row{display:grid;gap:12px}
+  @media(min-width:560px){.row.two{grid-template-columns:1fr 1fr}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:inherit;font-weight:800;font-size:17px;padding:14px 20px;border-radius:14px;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer;margin-top:16px}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--green)}
+  .summary{background:#f1f7f2;border:1px solid #d8e8dc;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+  .summary b{color:var(--green)}
+  .err{background:#fdecea;border:1px solid #f3c9c2;color:var(--bad);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;font-weight:700}
+  .ok{background:#e8f3ea;border:1px solid #cfe4d5;border-radius:16px;padding:18px;margin-top:16px}
+  .ok h2{margin:0 0 8px;color:var(--green);font-size:20px}
+  .ref{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:var(--green);letter-spacing:1px}
+  .muted{color:var(--muted);font-size:13px}
+  .pay{border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:14px;background:#fffaf0}
+  .pay h3{margin:0 0 6px;font-size:15px;color:#7c5b12}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  .hide{display:none}
+  .geo{display:flex;flex-direction:column;gap:2px;background:#f3f7f3;border:1px solid #d9e6db;border-radius:12px;padding:10px 12px;margin:4px 0 14px}
+  .geo b{color:var(--green);font-size:15px}
+  .geo small{color:var(--muted);font-size:12.5px}
+  .amt{display:inline-block;line-height:1.35}
+  .amt small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .amtb{font-weight:600;font-size:12px;color:var(--muted)}
+  .chip .amt{margin-top:2px;font-size:14px;font-weight:800;color:var(--green)}
+  .chip .amt small{font-size:11px;font-weight:600;color:var(--muted)}
+  .pkgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 6px}
+  .pkg{font-family:inherit;text-align:right;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+  .pkg b{font-size:14.5px;color:var(--ink)}
+  .pkg span{font-size:15px;font-weight:800;color:var(--green)}
+  .pkg small{font-size:11.5px;color:var(--muted)}
+  .pkg[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px rgba(20,83,45,.12)}
+  .pkgnote{font-size:12.5px;color:var(--muted);margin:2px 0 12px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">أكاديمية الإمام لتحفيظ القرآن الكريم · بالقرآن نحيا</div>
+    <h1>احجز حصتك الأولى مجانًا</h1>
+    <p class="sub">المواعيد المعروضة هي المواعيد المتاحة فعليًا من جدول الأكاديمية، محسوبة بتوقيتك. اختر موعدًا، وسجّل بيانات الطالب، ويُحجز لك الموعد.</p>
+    <div class="steps">
+      <span class="step on" id="s1">١ اختيار الموعد</span>
+      <span class="step" id="s2">٢ بيانات الطالب</span>
+      <span class="step" id="s3">٣ تأكيد الحجز</span>
+    </div>
+  </header>
+
+  <div id="loading" class="card">جارٍ تحميل المواعيد المتاحة…</div>
+  <div id="loaderr" class="err hide"></div>
+
+  <section id="slotsCard" class="card hide">
+    <h2 style="margin:0 0 4px;font-size:18px;color:var(--green)">المواعيد المتاحة</h2>
+    <p class="muted" id="slotHint">جميع المواعيد معروضة بتوقيت جهازك.</p>
+    <div id="days"></div>
+  </section>
+
+  <section id="formCard" class="card hide">
+    <h2 style="margin:0 0 4px;font-size:18px;color:var(--green)">بيانات الطالب</h2>
+    <div class="summary" id="chosenSummary"></div>
+    <label>الباقة</label>
+    <div class="pkgs" id="pkgs"></div>
+    <p class="pkgnote">الباقة تبدأ من أول حصة وتنتهي بعد شهر من بدايتها، والحصص غير المستخدمة لا تُرحَّل إلى الشهر التالي.</p>
+    <div class="row two">
+      <div><label for="studentName">اسم الطالب</label><input id="studentName" autocomplete="name" maxlength="80"></div>
+      <div><label for="studentAge">سن الطالب</label><input id="studentAge" type="number" min="4" max="90" inputmode="numeric"></div>
+    </div>
+    <div class="row two">
+      <div><label for="guardianName">اسم ولي الأمر</label><input id="guardianName" autocomplete="name" maxlength="80"></div>
+      <div><label for="guardianPhone">رقم الواتساب (بدولة الإقامة)</label><input id="guardianPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="+9665…" maxlength="16"></div>
+    </div>
+    <label>بلد الاتصال</label>
+    <div class="geo">
+      <b id="geoCountry">جارٍ تحديد بلدك من الاتصال…</b>
+      <small id="geoNote">يُحدَّد تلقائيًا من اتصالك، وهو ما يحدد السعر. لا يمكن تغييره من هنا.</small>
+    </div>
+    <label for="note">مستوى الطالب أو أي ملاحظة (اختياري)</label>
+    <textarea id="note" maxlength="600" placeholder="مثال: بيحفظ جزء عمّ، ومحتاج تصحيح تلاوة."></textarea>
+    <div id="formErr" class="err hide"></div>
+    <button class="btn" id="submitBtn" type="button">تأكيد الحجز</button>
+    <button class="btn ghost" id="backBtn" type="button">الرجوع لاختيار موعد آخر</button>
+  </section>
+
+  <section id="doneCard" class="ok hide">
+    <h2>تم تسجيل الحجز</h2>
+    <p>رقم الحجز: <span class="ref" id="refOut">—</span></p>
+    <div class="summary" id="doneSummary"></div>
+    <div class="pay">
+      <h3>الخطوة التالية: تفاصيل الدفع وتأكيد الحجز</h3>
+      <p class="muted" style="margin:0">الموعد محفوظ لك وحالته «في انتظار التأكيد». ترسل الأكاديمية تفاصيل الدفع على واتساب، وبعد وصولها يُثبَّت الموعد نهائيًا.</p>
+      <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">مراسلة الأكاديمية على واتساب</a>
+    </div>
+  </section>
+
+  <footer>أكاديمية الإمام لتحفيظ القرآن الكريم · بالقرآن نحيا</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== إعدادات — تُقرأ من إعدادات الموقع عند النشر ===== */
+  var CFG = {
+    supabaseUrl: "https://svtcntalwfmexthcnvqe.supabase.co",  // المشروع الرسمي
+    publishableKey: "sb_publishable_qYw8VdT1IXQ5WsdB2rhtEA_F6dSAN-j", // مفتاح النشر للمشروع الرسمي
+    academySlug: "imam-academy",
+    whatsapp: (window.ACADEMY_SETTINGS && window.ACADEMY_SETTINGS.academy_whatsapp) || "201068631966",
+    days: 10,
+    geoUrl: "https://svtcntalwfmexthcnvqe.supabase.co/functions/v1/academy-geo2"
+  };
+
+  var state = { prices: [], slots: [], chosen: null, duration: null, geo: {country:null, source:null, token:null}, quote: null, quotes: {}, pkg: 0 };
+
+  function $(id){ return document.getElementById(id); }
+  function show(el){ el.classList.remove("hide"); }
+  function hide(el){ el.classList.add("hide"); }
+
+  async function rpc(fn, body){
+    var res = await fetch(CFG.supabaseUrl + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": CFG.publishableKey,
+        "Authorization": "Bearer " + CFG.publishableKey
+      },
+      body: JSON.stringify(body || {})
+    });
+    var text = await res.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch(e){ data = { raw: text }; }
+    if (!res.ok) {
+      var msg = (data && (data.message || data.error_description || data.hint)) || ("HTTP " + res.status);
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  /* ===== التوقيت ===== */
+  var userTZ = "UTC";
+  try { userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch(e){}
+  var timeFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:userTZ, hour:"numeric", minute:"2-digit", hour12:true});
+  var dayFmt  = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {timeZone:userTZ, weekday:"long", day:"numeric", month:"long"});
+
+  /* ===== العملة ===== */
+  var PEG = {SAR:3.75, AED:3.6725, QAR:3.64, BHD:0.376, OMR:0.384497, JOD:0.709};
+  var FLOAT = {USD:1, EUR:0.920685, GBP:0.768903, CAD:1.42507, AUD:1.521058, KWD:0.308718};
+  var SYM = {SAR:"ر.س", AED:"د.إ", QAR:"ر.ق", BHD:"د.ب", OMR:"ر.ع", JOD:"د.أ", USD:"$", EUR:"€", GBP:"£", CAD:"C$", AUD:"A$", KWD:"د.ك", EGP:"جنيهًا"};
+  function currencyFor(tz){
+    if (tz === "Africa/Cairo") return "EGP";
+    var map = {"Asia/Riyadh":"SAR","Asia/Dubai":"AED","Asia/Qatar":"QAR","Asia/Kuwait":"KWD","Asia/Bahrain":"BHD","Asia/Muscat":"OMR","Asia/Amman":"JOD","Europe/London":"GBP","America/Toronto":"CAD","America/Vancouver":"CAD","Australia/Sydney":"AUD"};
+    if (map[tz]) return map[tz];
+    if (/^Europe\//.test(tz)) return "EUR";
+    return "USD";
+  }
+  var visitorCurrency = currencyFor(userTZ);
+
+  function priceFor(duration, currency){
+    // السعر يُحفظ في قاعدة البيانات بالعملة الأساسية: الدولار للخارج، والجنيه لمصر.
+    var base = (currency === "EGP") ? "EGP" : "USD";
+    var row = state.prices.find(function(p){ return p.currency === base && p.duration_minutes === duration; });
+    return row ? {base: base, amount: Number(row.amount)} : null;
+  }
+  function localDisplay(amount, base, currency){
+    if (currency === "EGP" || base === "EGP") return amount + " جنيهًا";
+    var rate = PEG[currency] || FLOAT[currency] || 1;
+    var v = amount * rate;
+    var s = v >= 10 ? v.toFixed(1) : v.toFixed(2);
+    return s.replace(/\.0+$/,"") + " " + (SYM[currency] || currency);
+  }
+
+
+  /* ===== بلد الاتصال: يُقرأ من السيرفر أولًا، والسعر يتبعه ===== */
+  var COUNTRY_AR = {SA:"السعودية", AE:"الإمارات", QA:"قطر", KW:"الكويت", BH:"البحرين", OM:"عمان", JO:"الأردن",
+    EG:"مصر", GB:"بريطانيا", FR:"فرنسا", DE:"ألمانيا", NL:"هولندا", SE:"السويد", IT:"إيطاليا", ES:"إسبانيا",
+    BE:"بلجيكا", TR:"تركيا", US:"أمريكا", CA:"كندا", AU:"أستراليا"};
+  var TZ_COUNTRY = {"Africa/Cairo":"EG","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Qatar":"QA","Asia/Kuwait":"KW",
+    "Asia/Bahrain":"BH","Asia/Muscat":"OM","Asia/Amman":"JO","Europe/London":"GB","America/Toronto":"CA",
+    "America/Vancouver":"CA","Australia/Sydney":"AU"};
+
+  async function detectCountry(){
+    try {
+      var r = await fetch(CFG.geoUrl, {headers: {"apikey": CFG.publishableKey}});
+      if (r.ok){
+        var j = await r.json();
+        if (j && j.country) return {country: String(j.country).toUpperCase(), source: j.source || "edge", token: j.token || null};
+      }
+    } catch(e){}
+    try {
+      var r2 = await fetch("https://ipwho.is/?fields=success,country_code");
+      if (r2.ok){
+        var j2 = await r2.json();
+        if (j2 && j2.success !== false && j2.country_code) return {country: String(j2.country_code).toUpperCase(), source: "ip"};
+      }
+    } catch(e){}
+    if (TZ_COUNTRY[userTZ]) return {country: TZ_COUNTRY[userTZ], source: "timezone"};
+    return {country: null, source: "none"};
+  }
+
+  function renderGeo(){
+    var g = state.geo;
+    var box = $("geoCountry"), note = $("geoNote");
+    if (g.country){
+      var nm = COUNTRY_AR[g.country] || g.country;
+      box.textContent = g.source === "timezone"
+        ? "لم نقرأ اتصالك، فاعتمدنا توقيت جهازك: " + nm
+        : "حدّدنا بلدك من اتصالك: " + nm;
+      note.textContent = "وتراجع الأكاديمية البلد والسعر عند تأكيد الحجز.";
+    } else {
+      box.textContent = "لم نستطع تحديد بلدك من الاتصال";
+      note.textContent = "وسيتواصل معك المسؤول لتأكيد البلد والسعر قبل الحصة.";
+    }
+  }
+
+  function lessonsLabel(n){
+    var k = Number(n);
+    return (k >= 3 && k <= 10) ? (k + " حصص") : (k + " حصة");
+  }
+
+  function ltr(text){
+    return '<span dir="ltr" style="display:inline-block;unicode-bidi:isolate">' + text + '</span>';
+  }
+
+  // العملة المحلية أولًا، والدولار أساسًا تحتها — نفس ترتيب صفحة العرض
+  function amtParts(amount, currency){
+    var n = Number(amount);
+    if (currency === "EGP") return {local: n.toFixed(0) + " جنيهًا", base: ""};
+    var base = "$" + n.toFixed(2);
+    if (currency === visitorCurrency) return {local: ltr(base), base: ""};
+    // نعرض ما يعادله بعملة الزائر فقط إذا كانت لدينا نسبة معروفة لها
+    var rate = PEG[visitorCurrency] || FLOAT[visitorCurrency];
+    if (!rate || visitorCurrency === "EGP") return {local: ltr(base), base: ""};
+    var v = n * rate;
+    var shown = (v >= 10 ? v.toFixed(1) : v.toFixed(2)).replace(/\.0+$/, "");
+    return {local: ltr(shown + " " + (SYM[visitorCurrency] || visitorCurrency)), base: ltr("= " + base)};
+  }
+  function money(amount, currency){
+    var a = amtParts(amount, currency);
+    return '<span class="amt">' + a.local + (a.base ? '<small>' + a.base + '</small>' : '') + '</span>';
+  }
+  function moneyInline(amount, currency){
+    var a = amtParts(amount, currency);
+    return a.local + (a.base ? ' <span class="amtb">' + a.base + '</span>' : '');
+  }
+
+  async function loadQuote(duration){
+    if (duration in state.quotes) return state.quotes[duration];
+    try {
+      var q = await rpc("quran_academy_quote", {p_academy_slug: CFG.academySlug, p_duration: duration, p_country: state.geo.country});
+      state.quotes[duration] = q;
+    } catch (e){
+      state.quotes[duration] = null;   // مدة غير مسعّرة في هذه العملة
+    }
+    return state.quotes[duration];
+  }
+
+  function renderPackages(){
+    var q = state.quote, host = $("pkgs");
+    host.innerHTML = "";
+    if (!q) return;
+    var items = [{lessons: 0, label: "حصة مفردة", amount: Number(q.single), note: "تُدفع الحصة بعد تأكيد الموعد"}];
+    (q.packages || []).forEach(function(p){
+      items.push({lessons: p.lessons, label: "باقة " + lessonsLabel(p.lessons), amount: Number(p.amount),
+                  note: "خصم " + Number(p.discount_pct).toFixed(0) + "% · صالحة شهرًا"});
+    });
+    items.forEach(function(it){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pkg";
+      b.setAttribute("aria-pressed", state.pkg === it.lessons ? "true" : "false");
+      b.innerHTML = "<b>" + it.label + "</b><span>" + money(it.amount, q.currency) + "</span><small>" + it.note + "</small>";
+      b.addEventListener("click", function(){
+        state.pkg = it.lessons;
+        Array.prototype.forEach.call(host.children, function(c){ c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        updateSummary();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function updateSummary(){
+    var q = state.quote;
+    if (!q || !state.chosen) return;
+    var line = "الموعد: <b>" + dayFmt.format(state.chosen) + " — " + timeFmt.format(state.chosen) + "</b> بتوقيتك" +
+      " · المدة: <b>" + state.duration + " دقيقة</b>";
+    var it = state.pkg > 0 ? (q.packages || []).find(function(p){ return p.lessons === state.pkg; }) : null;
+    if (it) {
+      line += "<br>الباقة: <b>" + lessonsLabel(it.lessons) + "</b> · الإجمالي: <b>" + moneyInline(it.amount, q.currency) + "</b>";
+    } else {
+      line += " · السعر: <b>" + moneyInline(q.single, q.currency) + "</b>";
+    }
+    $("chosenSummary").innerHTML = line;
+  }
+
+  /* ===== التحميل ===== */
+  async function boot(){
+    try {
+      state.geo = await detectCountry();
+      renderGeo();
+      var out = await Promise.all([
+        rpc("quran_academy_slot_grid", {p_academy_slug: CFG.academySlug, p_days: CFG.days}),
+        loadQuote(30), loadQuote(45), loadQuote(60)
+      ]);
+      state.quote = out[1];
+      state.slots = (out[0] || []).map(function(r){
+        return {start: new Date(r.slot_start), duration: r.duration_minutes};
+      });
+      hide($("loading"));
+      if (!state.slots.length){
+        show($("loaderr"));
+        $("loaderr").textContent = "لا توجد مواعيد متاحة حاليًا. تواصل مع الأكاديمية على واتساب لترتيب موعد.";
+        return;
+      }
+      renderSlots();
+      show($("slotsCard"));
+    } catch (e){
+      hide($("loading"));
+      show($("loaderr"));
+      $("loaderr").textContent = "تعذّر تحميل المواعيد: " + e.message;
+    }
+  }
+
+  function renderSlots(){
+    var host = $("days");
+    host.innerHTML = "";
+    var groups = {};
+    state.slots.forEach(function(s){
+      var key = s.start.toISOString().slice(0,10);
+      (groups[key] = groups[key] || []).push(s);
+    });
+    Object.keys(groups).sort().forEach(function(k){
+      var list = groups[k].sort(function(a,b){ return a.start - b.start; });
+      var day = document.createElement("div");
+      day.className = "day";
+      var h = document.createElement("h3");
+      h.textContent = dayFmt.format(list[0].start);
+      day.appendChild(h);
+      var chips = document.createElement("div");
+      chips.className = "chips";
+      // ميعاد واحد لكل بداية، والمدة تُختار بعده
+      var byStart = {};
+      list.forEach(function(s){ (byStart[s.start.toISOString()] = byStart[s.start.toISOString()] || []).push(s.duration); });
+      Object.keys(byStart).sort().forEach(function(iso){
+        var start = new Date(iso);
+        var durs = byStart[iso].filter(function(d){ return !!state.quotes[d]; }).sort(function(a,b){ return a-b; });
+        if (!durs.length) return;
+        if (!durs.length) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.setAttribute("aria-pressed","false");
+        b.innerHTML = timeFmt.format(start) + "<small>" + durs.map(function(d){ return d + " د"; }).join(" / ") + "</small>";
+        b.addEventListener("click", function(){ choose(start, durs, b); });
+        chips.appendChild(b);
+      });
+      day.appendChild(chips);
+      host.appendChild(day);
+    });
+  }
+
+  function choose(start, durs, btn){
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    state.chosen = start;
+    state.duration = durs[0];
+    state.pkg = 0;
+    state.quote = state.quotes[state.duration] || null;
+    renderPackages();
+    updateSummary();
+    if (durs.length > 1){
+      var wrap = document.createElement("div");
+      wrap.className = "chips";
+      wrap.style.marginTop = "10px";
+      durs.forEach(function(d){
+        var q = state.quotes[d];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.setAttribute("aria-pressed", d === state.duration ? "true" : "false");
+        b.innerHTML = d + " دقيقة" + (q ? money(q.single, q.currency) : "");
+        b.addEventListener("click", function(){
+          state.duration = d;
+          state.pkg = 0;
+          state.quote = state.quotes[d] || null;
+          Array.prototype.forEach.call(wrap.children, function(c){ c.setAttribute("aria-pressed","false"); });
+          b.setAttribute("aria-pressed","true");
+          renderPackages();
+          updateSummary();
+        });
+        wrap.appendChild(b);
+      });
+      $("chosenSummary").appendChild(wrap);
+    }
+    show($("formCard"));
+    $("s1").classList.remove("on"); $("s2").classList.add("on");
+    $("formCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  async function submit(){
+    var err = $("formErr");
+    hide(err);
+    var payload = {
+      p_academy_slug: CFG.academySlug,
+      p_slot_start: state.chosen.toISOString(),
+      p_duration: state.duration,
+      p_student_name: $("studentName").value.trim(),
+      p_student_age: $("studentAge").value ? Number($("studentAge").value) : null,
+      p_guardian_name: $("guardianName").value.trim(),
+      p_guardian_phone: $("guardianPhone").value.trim(),
+      p_geo_token: state.geo.token || null,
+      p_package_lessons: state.pkg || 0,
+      p_note: $("note").value.trim() || null
+    };
+    if (payload.p_student_name.length < 2) return fail("يرجى كتابة اسم الطالب.");
+    if (payload.p_guardian_name.length < 2) return fail("يرجى كتابة اسم ولي الأمر.");
+    if (!/^\+?[0-9]{8,15}$/.test(payload.p_guardian_phone.replace(/[\s\-()]/g,""))) return fail("يجب أن يكون رقم الواتساب بصيغة دولية، مثال +9665…");
+
+    $("submitBtn").disabled = true;
+    $("submitBtn").textContent = "جارٍ الحجز…";
+    try {
+      var out = await rpc("quran_academy_book_slot", payload);
+      hide($("formCard")); hide($("slotsCard"));
+      $("s2").classList.remove("on"); $("s3").classList.add("on");
+      $("refOut").textContent = out.reference;
+      var pkgLine = (out.package_lessons && Number(out.package_lessons) > 0)
+        ? "<br>الباقة: <b>" + lessonsLabel(out.package_lessons) + "</b> · الإجمالي: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>" +
+          (out.package_expires_at ? " · صالحة حتى <b>" + dayFmt.format(new Date(out.package_expires_at)) + "</b>" : "")
+        : "<br>السعر: <b>" + moneyInline(Number(out.amount), out.currency) + "</b>";
+      var countryLine = out.country ? "<br>بلد الاتصال: <b>" + (COUNTRY_AR[out.country] || out.country) + "</b>" : "";
+      $("doneSummary").innerHTML = "الموعد: <b>" + dayFmt.format(new Date(out.slot_start)) + " — " + timeFmt.format(new Date(out.slot_start)) + "</b> بتوقيتك" +
+        "<br>المدة: <b>" + out.duration_minutes + " دقيقة</b>" + pkgLine + countryLine +
+        "<br>الحالة: <b>في انتظار تأكيد الأكاديمية</b>";
+      if (CFG.whatsapp){
+        $("waLink").href = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent("السلام عليكم، حجزت حصة برقم " + out.reference);
+      } else { $("waLink").classList.add("hide"); }
+      show($("doneCard"));
+      $("doneCard").scrollIntoView({behavior:"smooth", block:"start"});
+    } catch (e){
+      var m = e.message || "";
+      if (/SLOT_TAKEN|duplicate key/i.test(m)) fail("حُجز هذا الموعد في اللحظة نفسها. اختر موعدًا آخر من القائمة.");
+      else if (/SLOT_NOT_AVAILABLE/.test(m)) fail("لم يعد هذا الموعد متاحًا. اختر موعدًا آخر.");
+      else if (/BAD_COUNTRY/.test(m)) fail("تعذّر تأكيد بلد الاتصال. أعد تحميل الصفحة ثم حاول مرة أخرى.");
+      else if (/BAD_PACKAGE/.test(m)) fail("الباقة المختارة غير متاحة. اختر باقة أخرى.");
+      else if (/PRICE_NOT_SET/.test(m)) fail("السعر غير مضبوط لهذه الحالة. تواصل مع الأكاديمية على واتساب.");
+      else if (/TOO_MANY_REQUESTS/.test(m)) fail("يوجد أكثر من طلب حجز على الرقم نفسه خلال ٢٤ ساعة. تواصل مع الأكاديمية على واتساب.");
+      else fail("تعذّر حفظ الحجز: " + m);
+    } finally {
+      $("submitBtn").disabled = false;
+      $("submitBtn").textContent = "تأكيد الحجز";
+    }
+  }
+  function fail(msg){ var e = $("formErr"); e.textContent = msg; show(e); }
+
+  $("submitBtn").addEventListener("click", submit);
+  $("backBtn").addEventListener("click", function(){ hide($("formCard")); $("s2").classList.remove("on"); $("slotsCard").scrollIntoView({behavior:"smooth"}); });
+
+  boot();
+})();
+</script>
+</body>
+</html>
