@@ -51,9 +51,28 @@
     <p class="sub">كل طلب حجز وصل من صفحة الحجز، مع بيانات الطالب والموعد وحالة الدفع. هذه الصفحة لصاحب الأكاديمية فقط.</p>
   </header>
 
-  <div id="authNeeded" class="notice hide">
-    هذه الصفحة تحتاج تسجيل الدخول بحساب الأكاديمية.
-    <br><a class="btn" href="https://welivequran.online/">الدخول من التطبيق ثم العودة</a>
+  <div id="authNeeded" class="card hide" style="max-width:440px;margin:34px auto 0">
+    <h2 style="margin:0 0 4px;font-size:19px;color:var(--green)">الدخول إلى لوحة الأكاديمية</h2>
+    <p class="sub" style="margin:0 0 14px">هذه الصفحة لصاحب الأكاديمية. سجّل الدخول بحساب الأكاديمية لعرض الحجوزات وإدارتها.</p>
+    <div id="authErr" class="err hide"></div>
+    <label for="authEmail" style="display:block;font-size:13px;font-weight:700;margin-bottom:4px">البريد الإلكتروني</label>
+    <input id="authEmail" type="email" autocomplete="username" dir="ltr" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:15px;margin-bottom:10px;background:#fff">
+    <label for="authPass" style="display:block;font-size:13px;font-weight:700;margin-bottom:4px">كلمة المرور</label>
+    <input id="authPass" type="password" autocomplete="current-password" dir="ltr" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:15px;background:#fff">
+    <div class="acts" style="margin-top:14px">
+      <button class="act primary" id="authGo" type="button">تسجيل الدخول</button>
+      <button class="act" id="authGoogle" type="button">الدخول بحساب Google</button>
+    </div>
+    <p class="sub" style="margin:12px 0 0;font-size:13px"><a href="#" id="authForgot">نسيت كلمة المرور أو لم تُنشئها بعد</a></p>
+  </div>
+
+  <div id="setPass" class="card hide" style="max-width:440px;margin:34px auto 0">
+    <h2 style="margin:0 0 4px;font-size:19px;color:var(--green)">تعيين كلمة مرور جديدة</h2>
+    <p class="sub" style="margin:0 0 14px">اختر كلمة مرور لحساب الأكاديمية، ثم استخدمها في الدخول من أي جهاز.</p>
+    <div id="setErr" class="err hide"></div>
+    <label for="newPass" style="display:block;font-size:13px;font-weight:700;margin-bottom:4px">كلمة المرور الجديدة</label>
+    <input id="newPass" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:15px;background:#fff">
+    <div class="acts" style="margin-top:14px"><button class="act primary" id="setGo" type="button">حفظ كلمة المرور</button></div>
   </div>
 
   <div class="bar hide" id="filters">
@@ -110,9 +129,13 @@
     IE:"أيرلندا", CH:"سويسرا", AT:"النمسا", NO:"النرويج", DK:"الدنمارك", FI:"فنلندا", PL:"بولندا"};
   function countryAr(c){ return c ? (COUNTRY_AR[c] || c) : ""; }
 
+  function authErr(msg){ var e=$("authErr"); if(!e) return; e.textContent=msg; e.classList.remove("hide"); }
+
   async function boot(){
     if (!window.supabase || !window.supabase.createClient){ show($("authNeeded")); return; }
     client = window.supabase.createClient(CFG.supabaseUrl, CFG.publishableKey);
+    wireAuth();
+    if ((location.hash||"").indexOf("type=recovery") > -1){ show($("setPass")); return; }
     var sess = await client.auth.getSession();
     if (!sess || !sess.data || !sess.data.session){ show($("authNeeded")); return; }
     try {
@@ -297,6 +320,47 @@
       load();
     });
   });
+
+  function wireAuth(){
+    var go=$("authGo"), gp=$("authGoogle"), fg=$("authForgot"), sp=$("setGo");
+    if (go && !go.dataset.wired){
+      go.dataset.wired="1";
+      go.addEventListener("click", async function(){
+        var email=($("authEmail").value||"").trim(), pass=$("authPass").value||"";
+        if(!email || !pass){ authErr("أدخل البريد الإلكتروني وكلمة المرور."); return; }
+        go.disabled=true;
+        var r=await client.auth.signInWithPassword({email:email,password:pass});
+        go.disabled=false;
+        if(r.error){ authErr("تعذّر الدخول: "+r.error.message); return; }
+        $("authNeeded").classList.add("hide");
+        await boot();
+      });
+      $("authPass").addEventListener("keydown", function(e){ if(e.key==="Enter") go.click(); });
+      gp.addEventListener("click", function(){
+        client.auth.signInWithOAuth({provider:"google", options:{redirectTo: location.origin + location.pathname}});
+      });
+      fg.addEventListener("click", async function(e){
+        e.preventDefault();
+        var email=($("authEmail").value||"").trim();
+        if(!email){ authErr("اكتب بريدك الإلكتروني أولًا، ثم اضغط الرابط لتصلك رسالة تعيين كلمة المرور."); return; }
+        var r=await client.auth.resetPasswordForEmail(email,{redirectTo: location.origin + location.pathname});
+        if(r.error){ authErr("تعذّر إرسال الرسالة: "+r.error.message); return; }
+        authErr("أرسلنا رسالة إلى بريدك لتعيين كلمة المرور. افتحها من نفس الجهاز ثم عُد إلى هذه الصفحة.");
+      });
+    }
+    if (sp && !sp.dataset.wired){
+      sp.dataset.wired="1";
+      sp.addEventListener("click", async function(){
+        var v=$("newPass").value||"";
+        if(v.length<8){ var e=$("setErr"); e.textContent="كلمة المرور 8 أحرف على الأقل."; e.classList.remove("hide"); return; }
+        var r=await client.auth.updateUser({password:v});
+        if(r.error){ var e2=$("setErr"); e2.textContent="تعذّر الحفظ: "+r.error.message; e2.classList.remove("hide"); return; }
+        history.replaceState(null,"",location.pathname);
+        $("setPass").classList.add("hide");
+        await boot();
+      });
+    }
+  }
 
   boot();
 })();
