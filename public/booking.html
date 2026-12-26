@@ -308,7 +308,8 @@
     if (!singles.length){ el.innerHTML = ""; return; }
     singles.sort(function(a,b){ return Number(a.single) - Number(b.single); });
     var q = singles[0];
-    el.innerHTML = '<span class="startprice">الحصة تبدأ من ' + moneyInline(Number(q.single), q.currency) + '</span>، والحصة الأولى مجانية.';
+    var ap = amtParts(Number(q.single), q.currency);
+    el.innerHTML = '<span class="startprice">الحصة تبدأ من ' + ap.local + '</span>، والحصة الأولى مجانية.';
   }
 
   async function setCountry(code, source){
@@ -446,7 +447,7 @@
     host.innerHTML = "";
     var groups = {};
     state.slots.forEach(function(s){
-      var key = s.start.toISOString().slice(0,10);
+      var key = s.start.getFullYear() + "-" + String(s.start.getMonth()+1).padStart(2,"0") + "-" + String(s.start.getDate()).padStart(2,"0");
       (groups[key] = groups[key] || []).push(s);
     });
     Object.keys(groups).sort().forEach(function(k){
