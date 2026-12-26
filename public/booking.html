@@ -57,6 +57,11 @@
   .amtb{font-weight:600;font-size:12px;color:var(--muted)}
   .chip .amt{margin-top:2px;font-size:14px;font-weight:800;color:var(--green)}
   .chip .amt small{font-size:11px;font-weight:600;color:var(--muted)}
+  .chip .chipamt{display:block;margin-top:3px;font-size:12px;font-weight:800;color:var(--green)}
+  .chip[aria-pressed="true"] .chipamt{color:#d9e8de}
+  .geofix{background:none;border:0;padding:0;margin-top:4px;color:var(--green);font-family:inherit;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;text-align:right}
+  .geo select{margin-top:6px}
+  .startprice{font-weight:800;color:var(--green)}
   .pkgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 6px}
   .pkg{font-family:inherit;text-align:right;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
   .pkg b{font-size:14.5px;color:var(--ink)}
@@ -97,6 +102,7 @@
   <section id="slotsCard" class="card hide">
     <h2 style="margin:0 0 4px;font-size:18px;color:var(--green)">المواعيد المتاحة</h2>
     <p class="muted" id="slotHint">جميع المواعيد معروضة بتوقيت جهازك.</p>
+    <p class="muted" id="startPrice" style="margin:0 0 8px"></p>
     <p class="muted" style="margin:0 0 8px"><b style="color:var(--green)">الحصة الأولى مجانية تمامًا</b> لأول حجز من رقم واتسابك، وما بعدها بالسعر المعروض.</p>
     <div id="days"></div>
   </section>
@@ -118,7 +124,12 @@
     <label>بلد الاتصال</label>
     <div class="geo">
       <b id="geoCountry">جارٍ تحديد بلدك من الاتصال…</b>
-      <small id="geoNote">يُحدَّد تلقائيًا من اتصالك، وهو ما يحدد السعر. لا يمكن تغييره من هنا.</small>
+      <small id="geoNote">يُحدَّد تلقائيًا من اتصالك، وهو ما يحدد السعر.</small>
+      <button type="button" id="geoFix" class="geofix">البلد مش صح؟ غيّره</button>
+      <div id="geoPickWrap" class="hide">
+        <label for="geoPick" style="margin-top:6px">اختر بلدك</label>
+        <select id="geoPick"></select>
+      </div>
     </div>
     <label for="note">مستوى الطالب أو أي ملاحظة (اختياري)</label>
     <textarea id="note" maxlength="600" placeholder="مثال: بيحفظ جزء عمّ، ومحتاج تصحيح تلاوة."></textarea>
@@ -252,14 +263,65 @@
     var box = $("geoCountry"), note = $("geoNote");
     if (g.country){
       var nm = COUNTRY_AR[g.country] || g.country;
-      box.textContent = g.source === "timezone"
-        ? "لم نقرأ اتصالك، فاعتمدنا توقيت جهازك: " + nm
-        : "حدّدنا بلدك من اتصالك: " + nm;
-      note.textContent = "وتراجع الأكاديمية البلد والسعر عند تأكيد الحجز.";
+      if (g.source === "manual"){
+        box.textContent = "البلد المختار: " + nm;
+        note.textContent = "السعر معروض على أساس البلد المختار، والأكاديمية بتراجع البلد والسعر عند تأكيد الحجز.";
+      } else if (g.source === "timezone"){
+        box.textContent = "لم نقرأ اتصالك، فاعتمدنا توقيت جهازك: " + nm;
+        note.textContent = "وتراجع الأكاديمية البلد والسعر عند تأكيد الحجز.";
+      } else {
+        box.textContent = "حدّدنا بلدك من اتصالك: " + nm;
+        note.textContent = "وتراجع الأكاديمية البلد والسعر عند تأكيد الحجز.";
+      }
+      var sel = $("geoPick");
+      if (sel) sel.value = g.country;
     } else {
       box.textContent = "لم نستطع تحديد بلدك من الاتصال";
-      note.textContent = "وسيتواصل معك المسؤول لتأكيد البلد والسعر قبل الحصة.";
+      note.textContent = "اختر بلدك من القائمة ليظهر لك السعر.";
+      openGeoPick();
     }
+  }
+
+  function fillGeoPick(){
+    var sel = $("geoPick");
+    if (!sel || sel.options.length) return;
+    Object.keys(COUNTRY_AR).sort(function(a,b){
+      return COUNTRY_AR[a].localeCompare(COUNTRY_AR[b], "ar");
+    }).forEach(function(c){
+      var o = document.createElement("option");
+      o.value = c; o.textContent = COUNTRY_AR[c];
+      sel.appendChild(o);
+    });
+    if (state.geo.country) sel.value = state.geo.country;
+  }
+
+  function openGeoPick(){
+    fillGeoPick();
+    show($("geoPickWrap"));
+  }
+
+  function renderStartPrice(){
+    var el = $("startPrice");
+    if (!el) return;
+    var singles = Object.keys(state.quotes).map(function(k){ return state.quotes[k]; })
+      .filter(function(q){ return q && q.single != null; });
+    if (!singles.length){ el.innerHTML = ""; return; }
+    singles.sort(function(a,b){ return Number(a.single) - Number(b.single); });
+    var q = singles[0];
+    el.innerHTML = '<span class="startprice">الحصة تبدأ من ' + moneyInline(Number(q.single), q.currency) + '</span>، والحصة الأولى مجانية.';
+  }
+
+  async function setCountry(code, source){
+    if (!code) return;
+    state.geo = {country: String(code).toUpperCase(), source: source || "manual", token: state.geo.token};
+    state.quotes = {};
+    state.chosen = null; state.duration = null; state.pkg = 0; state.quote = null;
+    var f = $("formCard"); if (f) hide(f);
+    var s2 = $("s2"); if (s2) s2.classList.remove("on");
+    renderGeo();
+    await Promise.all([loadQuote(30), loadQuote(45), loadQuote(60)]);
+    renderStartPrice();
+    renderSlots();
   }
 
   function lessonsLabel(n){
@@ -346,8 +408,15 @@
   /* ===== التحميل ===== */
   async function boot(){
     try {
-      state.geo = await detectCountry();
-      renderGeo();
+      var forced = null;
+      try { forced = new URLSearchParams(location.search).get("c"); } catch(e){}
+      if (forced && /^[A-Za-z]{2}$/.test(forced)){
+        state.geo = {country: forced.toUpperCase(), source: "manual", token: null};
+        renderGeo();
+      } else {
+        state.geo = await detectCountry();
+        renderGeo();
+      }
       var out = await Promise.all([
         rpc("quran_academy_slot_grid", {p_academy_slug: CFG.academySlug, p_days: CFG.days}),
         loadQuote(30), loadQuote(45), loadQuote(60)
@@ -362,6 +431,7 @@
         $("loaderr").textContent = "لا توجد مواعيد متاحة حاليًا. تواصل مع الأكاديمية على واتساب لترتيب موعد.";
         return;
       }
+      renderStartPrice();
       renderSlots();
       show($("slotsCard"));
     } catch (e){
@@ -400,7 +470,10 @@
         b.type = "button";
         b.className = "chip";
         b.setAttribute("aria-pressed","false");
-        b.innerHTML = timeFmt.format(start) + "<small>" + durs.map(function(d){ return d + " د"; }).join(" / ") + "</small>";
+        var cheapest = durs.map(function(d){ return state.quotes[d]; }).filter(Boolean)
+          .sort(function(a,b){ return Number(a.single) - Number(b.single); })[0];
+        b.innerHTML = timeFmt.format(start) + "<small>" + durs.map(function(d){ return d + " د"; }).join(" / ") + "</small>"
+          + (cheapest ? '<span class="chipamt">' + moneyInline(Number(cheapest.single), cheapest.currency) + '</span>' : "");
         b.addEventListener("click", function(){ choose(start, durs, b); });
         chips.appendChild(b);
       });
@@ -504,6 +577,8 @@
 
   $("submitBtn").addEventListener("click", submit);
   $("backBtn").addEventListener("click", function(){ hide($("formCard")); $("s2").classList.remove("on"); $("slotsCard").scrollIntoView({behavior:"smooth"}); });
+  $("geoFix").addEventListener("click", function(){ openGeoPick(); var p = $("geoPick"); if (p) p.focus(); });
+  $("geoPick").addEventListener("change", function(){ setCountry(this.value, "manual"); });
 
   boot();
 })();
